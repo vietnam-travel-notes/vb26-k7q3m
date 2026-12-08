@@ -359,6 +359,33 @@
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-gemmark]"); if (b) { gemMark = b.dataset.gemmark; render(true); } });
   const gemsForDay = (n) => GEMS.filter((g) => g.days.includes(n));
 
+  /* ---------------- SHOPPING (Day 11 outlets + Thai VAT refund) ---------------- */
+  const SHOP = T.shopping;
+  function outletCardHTML(o) {
+    const want = isDone("gw-" + o.id), wb = markBy("gw-" + o.id);
+    return `<div class="card gem"><div class="eyebrow">Outlet · ${esc(o.tag)}</div><h3>${esc(o.name)}</h3>
+      <table class="t gemt">
+        <tr><td>Brands</td><td>${esc(o.brands)}</td></tr><tr><td>Where</td><td>${esc(o.where)}</td></tr>
+        <tr><td>To the airport</td><td>${esc(o.fromAirport)}</td></tr><tr><td>From our hotel</td><td>${esc(o.fromHotel)}</td></tr>
+        <tr><td>Hours</td><td>${esc(o.hours)}</td></tr><tr><td>Getting there</td><td>${esc(o.getting)}</td></tr><tr><td>VAT refund</td><td>${esc(o.vat)}</td></tr></table>
+      <div class="btnrow"><button class="btn sm ${want ? "solid" : ""}" data-mark="gw-${o.id}">${want ? "★ We're going" : "☆ Pick this one"}</button>
+        <a class="btn sm" href="${mapsLink(o.map)}" target="_blank" rel="noopener">Map</a></div>
+      ${wb ? `<div class="gemwho">★ ${esc(wb)}</div>` : ""}</div>`;
+  }
+  function vatHTML() {
+    return `<ol class="vat">${SHOP.vat.map(([h, d]) => `<li><b>${esc(h)}</b><span>${esc(d)}</span></li>`).join("")}</ol>
+      <div class="note">At Suvarnabhumi the VAT Refund office for the customs stamp is in the departure hall (4th floor); the refund itself is collected after immigration. Rules can change — check the signs on the day.</div>`;
+  }
+  function shoppingHTML(full) {
+    return `<div class="sec" id="shop-anchor"><div class="eyebrow">Last afternoon · optional</div><h2>Outlet shopping near the airport</h2>
+      <p class="muted" style="margin-top:-6px">Both outlets are 10–15 minutes from Suvarnabhumi, so you can shop after check-out and go straight to the 22:15 flight. Genuine brands at outlet prices, plus up to about 5–6% VAT back.</p>
+      <div class="cards">${SHOP.outlets.map(outletCardHTML).join("")}</div>
+      <h3>Suggested timing</h3><div class="card"><ul class="tl">${SHOP.plan.map(([t, x]) => `<li class="plan"><div class="time">${esc(t)}</div><div class="txt">${esc(x)}</div></li>`).join("")}</ul></div>
+      <h3>Getting the VAT back — 5 steps</h3><div class="card">${vatHTML()}</div>
+      <h3>Good to know</h3><div class="card"><ul class="rows">${SHOP.tips.map((t) => `<li><div class="d" style="color:#e6ddcf">${esc(t)}</div></li>`).join("")}</ul></div>
+      ${full ? `<div class="note">${esc(SHOP.vietnam)}</div>` : ""}</div>`;
+  }
+
   /* ---------------- TODAY ---------------- */
   function viewToday() {
     const ph = phase();
@@ -387,6 +414,7 @@
           ${h && h.local ? `<button class="btn sm" data-driver="${h.id}">Tonight: ${esc(h.city)} hotel</button>` : ""}
           <a class="btn sm" href="#photos">Add today's photos</a>
           <a class="btn sm" href="#day/${day.n}">Full day details</a>
+          ${day.n === 11 ? `<a class="btn sm" href="#day/11/shop">🛍 Outlets &amp; VAT refund</a>` : ""}
           ${gemsForDay(day.n).length ? `<a class="btn sm" href="#day/${day.n}/gems">★ ${gemsForDay(day.n).length} hidden gems nearby</a>` : ""}
         </div>
       </div>
@@ -457,6 +485,7 @@
       </div><div class="note">Restaurant names are suggestions — check opening hours on the day. See the Dish decoder in Essentials for what's in each dish.</div></div>
       <div class="sec o5"><div class="eyebrow">Bookings</div><h2>What's booked</h2><div class="card"><ul class="rows">${books.map((b) => `<li><div class="d" style="color:#e5ddcf">${esc(b.detail)}</div></li>`).join("")}</ul></div></div>
       </div></div>
+      ${d.n === 11 ? shoppingHTML(false) : ""}
       ${gemsForDay(d.n).length ? `<div class="sec" id="gems-anchor"><div class="eyebrow">Off the beaten path</div><h2>Hidden gems nearby</h2><div class="cards">${gemsForDay(d.n).map((g) => gemCardHTML(g, true)).join("")}</div><a class="btn sm" style="margin-top:12px" href="#gems/${encodeURIComponent(gemsForDay(d.n)[0].city)}">All ${esc(gemsForDay(d.n)[0].city)} gems with full details →</a></div>` : ""}
       ${photos.length ? `<div class="sec"><div class="eyebrow">Our photos from this day</div><div class="masonry" style="margin-top:12px">${photos.slice(0, 6).map((p) => `<button data-open="${esc(p.id)}"><img loading="lazy" src="${thumb(p.id, 600)}" onerror="this.onerror=null;this.src='${thumbAlt(p.id, 600)}'" alt=""></button>`).join("")}</div><a class="btn sm" href="#photos" style="margin-top:6px">See all ${photos.length}</a></div>` : ""}
       <div class="daynav">${prev ? `<a href="#day/${prev.n}">← Day ${prev.n}<b>${esc(prev.title)}</b></a>` : "<span></span>"}${next ? `<a class="r" href="#day/${next.n}">Day ${next.n} →<b>${esc(next.title)}</b></a>` : "<span></span>"}</div>`;
@@ -748,6 +777,9 @@
         <div class="muted" style="font-size:12px">Rates used: ₹1 = <input id="rV" class="field" style="width:80px;padding:4px 8px;font-size:13px;display:inline-block" value="${rates.VND}"> VND · ₹1 = <input id="rT" class="field" style="width:70px;padding:4px 8px;font-size:13px;display:inline-block" value="${rates.THB}"> THB. Approximate (Nov 2026) — edit to today's rate.</div>
       </div></details>
       <details class="acc"><summary>Weather &amp; what to wear</summary><div class="body">${weatherEssentialsHTML()}</div></details>
+      <details class="acc"><summary>Shopping &amp; VAT refund</summary><div class="body"><p style="margin-top:0">${esc(SHOP.vietnam)}</p>
+        <h3 style="margin-top:12px">Bangkok outlets (Day 11)</h3><p class="muted">${SHOP.outlets.map((o) => esc(o.name) + " — " + esc(o.tag.toLowerCase())).join("<br>")}</p><a class="btn sm" href="#day/11/shop">Full details on Day 11 →</a>
+        <h3>Thai VAT refund — 5 steps</h3>${vatHTML()}</div></details>
       <details class="acc"><summary>Dish decoder</summary><div class="body">${E.dishes}</div></details>
       <details class="acc"><summary>Useful phrases</summary><div class="body">${E.phrases}</div></details>
       <details class="acc"><summary>Getting around</summary><div class="body">${E.around}</div></details>
@@ -803,7 +835,7 @@
       else if (phase() === "during") render(true);
     }, 30000);
     if (keepScroll) window.scrollTo(0, y);
-    else if (tab === "day" && h.split("/")[2] === "gems") { const a = document.getElementById("gems-anchor"); if (a) a.scrollIntoView(); else window.scrollTo(0, 0); }
+    else if (tab === "day" && h.split("/")[2]) { const a = document.getElementById(h.split("/")[2] + "-anchor"); if (a) a.scrollIntoView(); else window.scrollTo(0, 0); }
     else window.scrollTo(0, 0);
   }
   window.addEventListener("hashchange", () => { render(); if (location.hash.startsWith("#photos")) refreshPhotos(true); });

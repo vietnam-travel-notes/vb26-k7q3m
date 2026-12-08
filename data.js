@@ -1063,17 +1063,17 @@ self.TRIP = {
     {
      "t": "12:00",
      "plan": true,
-     "txt": "Check out of the Westin Grand. Ask the hotel to hold bags if you want the afternoon free."
+     "txt": "Check out of the Westin Grande. For the outlet option, take the bags with you in a car hired for the afternoon (see Shopping below)."
     },
     {
      "t": "15:00",
      "plan": false,
-     "txt": "Late lunch and last shopping."
+     "txt": "Option: outlet shopping near the airport — Siam Premium Outlets or Central Village, then straight to the airport (see Shopping below). Otherwise late lunch and last shopping near the hotel."
     },
     {
      "t": "18:30",
      "plan": false,
-     "txt": "Ride to the airport. Allow 3 hours before departure and extra for evening traffic."
+     "txt": "Ride to the airport (about 45–90 min from the hotel; only 10–20 min from the outlets). Be there by about 19:00 — VAT refund customs check comes before check-in."
     },
     {
      "t": "22:15",
@@ -1866,6 +1866,91 @@ self.TRIP = {
    "from": "About 10 min walk to the pier"
   }
  ],
+ "shopping": {
+  "outlets": [
+   {
+    "id": "shop-spo",
+    "name": "Siam Premium Outlets Bangkok",
+    "tag": "Best for sports & fashion brands",
+    "brands": "Nike, adidas, Calvin Klein, Burberry, Balenciaga and about 200 brands, plus local names like Jim Thompson",
+    "where": "Motorway 7 (Bangkok–Chon Buri), km 23, exit 5, Lat Krabang",
+    "fromAirport": "About 15 min to Suvarnabhumi airport",
+    "fromHotel": "About 40–60 min by car from Sukhumvit, depending on traffic",
+    "hours": "Daily about 10:00–21:00 (some shops till 22:00) — check on the day",
+    "getting": "Easiest: a car with driver for the afternoon (hotel can arrange) so bags stay in the car. A paid shuttle runs from Siam Paragon (about 150 baht, booked seats, limited departures).",
+    "vat": "Many stores take part — ask for the P.P.10 VAT form at the till (passport needed).",
+    "map": "Siam Premium Outlets Bangkok"
+   },
+   {
+    "id": "shop-cv",
+    "name": "Central Village (luxury outlet)",
+    "tag": "Best for bags & designer labels",
+    "brands": "Coach, Polo Ralph Lauren, Kate Spade, Michael Kors, Kenzo and 150+ brands, with outlet discounts of about 35–70%",
+    "where": "Highway 370, next to Suvarnabhumi airport (Bang Na–Trat side)",
+    "fromAirport": "About 10 min to Suvarnabhumi airport",
+    "fromHotel": "About 45 min by car from the city centre",
+    "hours": "Daily 10:00–22:00",
+    "getting": "A car with driver for the afternoon (keeps the bags safe), or Grab. Free shuttles have run from CentralWorld and the airport area — check current times on the day.",
+    "vat": "Many stores take part — ask for the P.P.10 VAT form at the till (passport needed).",
+    "map": "Central Village Bangkok Luxury Outlet"
+   }
+  ],
+  "plan": [
+   [
+    "12:00",
+    "Check out. Load the bags into a car hired for the afternoon (ask the hotel the night before)."
+   ],
+   [
+    "12:45",
+    "Lunch on the way or at the outlet's food court."
+   ],
+   [
+    "13:30",
+    "Arrive at ONE outlet — pick by brands; there isn't time to do both well."
+   ],
+   [
+    "17:45",
+    "Finish shopping. Pack purchases in the cabin bag with the VAT forms and receipts."
+   ],
+   [
+    "18:15",
+    "Drive to the airport (10–20 min)."
+   ],
+   [
+    "18:45",
+    "At the airport: VAT customs check (if needed), then check-in for the 22:15 flight."
+   ]
+  ],
+  "vat": [
+   [
+    "Shop at stores with the “VAT Refund for Tourists” sign",
+    "Spend at least 2,000 baht in the same store on the same day."
+   ],
+   [
+    "Ask for the P.P.10 form at the till",
+    "Show your original passport (not a photo). Keep the form with the original tax invoice. Each person shops on their own passport."
+   ],
+   [
+    "Reach 5,000 baht in total",
+    "Your claim needs at least 5,000 baht of purchases in total per person for the trip."
+   ],
+   [
+    "Before check-in: Customs (only if 20,000 baht or more)",
+    "If one person's goods are worth 20,000 baht or more, show the unused goods, forms and invoices at the Customs Inspection counter for a stamp BEFORE checking bags in. Under 20,000 baht: no stamp needed."
+   ],
+   [
+    "After immigration: collect the refund",
+    "Hand in the forms at the VAT Refund counter airside. Cash refunds under 30,000 baht carry a fee of about 100 baht; expect roughly 5–6% back, not the full 7%."
+   ]
+  ],
+  "tips": [
+   "Check Indian prices on the brand's India website first — Indian sales are sometimes just as good.",
+   "India customs: each person can bring goods worth up to ₹75,000 duty-free; family allowances cannot be combined.",
+   "Keep purchases unused, in original packaging, and in the cabin bag until the refund is done.",
+   "Card or cash? Pay by card where possible; keep the receipts together with the P.P.10 forms."
+  ],
+  "vietnam": "In Vietnam, very cheap ‘Nike’ or ‘Adidas’ is usually fake — Ben Thanh Market and Saigon Square are known for copies and see regular raids. Better buys there: tailoring and custom leather shoes in Hoi An, coffee, local labels and handicrafts."
+ },
  "checklist": [
   {
    "id": "cruise-time",
