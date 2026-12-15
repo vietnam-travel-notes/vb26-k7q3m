@@ -30,23 +30,23 @@ self.TRIP = {
     {
      "t": "04:10",
      "plan": true,
-     "txt": "IndiGo flight departs. Plan to be at the airport about 3 hours before, so leave home around 00:30 to 01:00.",
+     "txt": "IndiGo 6E 1637 departs Mumbai T2. Bag drop closes at 02:55, so leave home by about 00:30–01:00.",
      "tz": "IST"
     },
     {
      "t": "10:00",
      "plan": true,
-     "txt": "Land at Noi Bai International Airport, Hanoi. Allow 45 to 60 minutes for immigration and bags."
+     "txt": "Land at Noi Bai, Terminal 2. Immigration with passport + e-visa printout, then bags. Allow 45–60 minutes."
     },
     {
-     "t": "11:15",
-     "plan": false,
-     "txt": "Ride to the hotel in the Old Quarter area."
+     "t": "11:00",
+     "plan": true,
+     "txt": "Driver meets you outside T2 arrivals at column 18 with a Klook sign in Preeti's name. He waits up to 2 hours after landing."
     },
     {
-     "t": "12:15",
+     "t": "12:00",
      "plan": false,
-     "txt": "Drop bags. Ask for early check-in, otherwise leave luggage at the desk."
+     "txt": "Thang Long Opera Hotel. Drop bags; ask for early check-in (breakfast is included each morning)."
     },
     {
      "t": "12:45",
@@ -56,7 +56,7 @@ self.TRIP = {
     {
      "t": "14:00",
      "plan": false,
-     "txt": "Check in and rest. It was a 04:10 departure."
+     "txt": "Check in and rest — it was a 04:10 departure."
     },
     {
      "t": "16:00",
@@ -66,7 +66,7 @@ self.TRIP = {
     {
      "t": "17:20",
      "plan": false,
-     "txt": "Water puppet show (about 50 minutes) at the lake. Book ahead."
+     "txt": "Water puppet show (about 50 minutes) at the lake — not booked yet; buy at the theatre counter or skip."
     },
     {
      "t": "18:30",
@@ -76,7 +76,7 @@ self.TRIP = {
     {
      "t": "20:00",
      "plan": false,
-     "txt": "Egg coffee, Old Quarter streets and the train street area. Back at the hotel by 21:30."
+     "txt": "Egg coffee and the Old Quarter streets. Back at the hotel by 21:30 — early start tomorrow."
     }
    ],
    "travel": [
@@ -120,33 +120,198 @@ self.TRIP = {
    "bookings": [
     {
      "type": "Booking",
-     "detail": "Flight: IndiGo, booked on the IndiGo app",
+     "detail": "Flight: IndiGo 6E 1637, Mumbai T2 → Hanoi T2",
      "flag": false
     },
     {
      "type": "Booking",
-     "detail": "Hotel: Thang Long Opera Hotel, 3 nights (16 to 19 Dec), booked on Agoda per the sheet",
+     "detail": "Airport transfer to the hotel (Klook)",
      "flag": false
     },
     {
      "type": "Booking",
-     "detail": "Water puppet show: not booked. Thang Long Water Puppet Theatre lists shows at 15:00, 16:10, 17:20, 18:30 and 20:00 Monday to Saturday",
+     "detail": "Hotel: Thang Long Opera Hotel, 16–19 Dec, breakfast included (Scapia)",
      "flag": false
     },
     {
-     "type": "Flag: Check the departure time",
-     "detail": "The sheet says 4.1 and 10. I read these as 04:10 and 10:00. Confirm on the ticket.",
-     "flag": true
+     "type": "Booking",
+     "detail": "Water puppet show: not booked",
+     "flag": false
     }
    ],
    "places": [
     "hanoi"
+   ],
+   "booked": [
+    {
+     "kind": "Flight",
+     "title": "IndiGo 6E 1637 · Mumbai → Hanoi",
+     "time": "04:10 dep (India time) · 10:00 arr",
+     "meet": "Mumbai T2 → Hanoi Noi Bai T2. Bag drop closes 02:55.",
+     "incl": [
+      "Seats 30D, 30E, 30F",
+      "30 kg check-in + 7 kg cabin each"
+     ],
+     "doc": "Mumbai to Hanoi"
+    },
+    {
+     "kind": "Airport transfer",
+     "title": "Noi Bai → Thang Long Opera Hotel",
+     "time": "On landing (flight tracked)",
+     "meet": "Terminal 2 arrival hall, outside — meeting point column 18. Klook sign with Preeti's name.",
+     "incl": [
+      "7-seater, meet & greet",
+      "Driver waits up to 2 hours after landing; after that 50,000 VND an hour"
+     ],
+     "note": [
+      "Can't find the driver? Klook support point at the TASECO booth, Arrival Hall A1."
+     ],
+     "contacts": [
+      {
+       "n": "Thang Long Transportation",
+       "tel": "+84 916 938 868",
+       "wa": false
+      }
+     ],
+     "doc": "Hanoi to Thang long"
+    }
    ]
   },
   {
    "n": 2,
    "date": "2026-12-17",
    "label": "Thu 17 Dec",
+   "title": "Ha Long Bay day cruise",
+   "tagline": "A day among the islands of the emerald bay",
+   "city": "Ha Long Bay",
+   "country": "Vietnam",
+   "sleep": "Thang Long Opera Hotel, Hanoi",
+   "hotel": "hanoi",
+   "img": "Ha Long Bay, Vietnam, Islands.jpg",
+   "imgBy": "Vyacheslav Argenberg",
+   "schedule": [
+    {
+     "t": "06:30",
+     "plan": false,
+     "txt": "Early breakfast at the hotel."
+    },
+    {
+     "t": "07:15",
+     "plan": true,
+     "txt": "Be in the lobby with passports and the voucher. Pick-up is usually between 07:20 and 07:40 — confirm the exact time with Ms Mia on WhatsApp."
+    },
+    {
+     "t": "07:30",
+     "plan": true,
+     "txt": "Limousine bus to Ha Long, about 2.5 hours with one rest stop."
+    },
+    {
+     "t": "10:30",
+     "plan": true,
+     "txt": "Reach the harbour and board the Hercules Premium day cruise."
+    },
+    {
+     "t": "11:30",
+     "plan": true,
+     "txt": "Lunch on board while sailing among the limestone islands."
+    },
+    {
+     "t": "13:00",
+     "plan": true,
+     "txt": "Cave visit and island stop — the crew announces the exact stops."
+    },
+    {
+     "t": "14:30",
+     "plan": true,
+     "txt": "Kayak or bamboo boat — you choose on board. The operator recommends the bamboo boat for families."
+    },
+    {
+     "t": "16:00",
+     "plan": true,
+     "txt": "Back at the harbour; limousine bus to Hanoi."
+    },
+    {
+     "t": "19:30",
+     "plan": false,
+     "txt": "About this time, drop at the hotel. Easy dinner nearby."
+    }
+   ],
+   "travel": [
+    {
+     "place": "Hotel to Ha Long harbour",
+     "how": "Included: limousine bus from the hotel, about 2.5 hours with a rest stop."
+    },
+    {
+     "place": "On the bay",
+     "how": "The cruise boat, plus kayak or bamboo boat at the stop."
+    },
+    {
+     "place": "Back to Hanoi",
+     "how": "Same limousine bus, back at about 19:30."
+    }
+   ],
+   "food": {
+    "Lunch": [
+     "On the cruise — included"
+    ],
+    "Dinner": [
+     "Quan An Ngon near the hotel",
+     "Pho or bun cha for a light dinner after the bus"
+    ]
+   },
+   "bookings": [
+    {
+     "type": "Flag: Message Ms Mia by Tue 15 Dec",
+     "detail": "The operator asks to be contacted at least 2 days before — that is Tue 15 Dec. WhatsApp +84 943 701 451 to confirm the pick-up time at Thang Long Opera Hotel and that you are 3 adults.",
+     "flag": true
+    },
+    {
+     "type": "Booking",
+     "detail": "Hercules Premium Ha Long Bay day cruise with limousine bus (Pelago)",
+     "flag": false
+    }
+   ],
+   "places": [
+    "halong",
+    "hanoi"
+   ],
+   "booked": [
+    {
+     "kind": "Day cruise",
+     "title": "Hercules Premium Ha Long Bay day cruise",
+     "time": "Pick-up about 07:20–07:40 · back about 19:30",
+     "meet": "From your hotel (Thang Long Opera). Be ready 30 min early — the tour leaves on time.",
+     "incl": [
+      "Limousine bus both ways",
+      "Lunch on board",
+      "Kayak or bamboo boat (choose bamboo boat for safety)",
+      "English guide"
+     ],
+     "note": [
+      "Show the voucher + passports at boarding.",
+      "If the authorities close the bay, the tour switches to Tam Coc & Hang Mua, or a refund.",
+      "Wi-Fi on board is weak among the islands."
+     ],
+     "contacts": [
+      {
+       "n": "Ms Mia (operator)",
+       "tel": "+84 943 701 451",
+       "wa": true
+      },
+      {
+       "n": "Local agency",
+       "tel": "+84 962 887 925",
+       "wa": false
+      }
+     ],
+     "doc": "ha long cruise"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "date": "2026-12-18",
+   "label": "Fri 18 Dec",
    "title": "Ninh Binh day trip",
    "tagline": "Limestone towers and quiet river caves",
    "city": "Ninh Binh",
@@ -157,184 +322,121 @@ self.TRIP = {
    "imgBy": "Jakub Hałun",
    "schedule": [
     {
-     "t": "07:30",
+     "t": "07:00",
+     "plan": false,
+     "txt": "Breakfast at the hotel."
+    },
+    {
+     "t": "07:45",
      "plan": true,
-     "txt": "Leave Hanoi by car or tour bus. Road time is about 2 to 2.5 hours each way."
+     "txt": "Be in the lobby. Pick-up from 08:00 — confirm the exact time with VN Bike Tour. You asked for three seats in the 2nd row."
+    },
+    {
+     "t": "08:00",
+     "plan": true,
+     "txt": "Limousine to Ninh Binh, about 2 hours."
     },
     {
      "t": "10:00",
-     "plan": false,
-     "txt": "Trang An boat ride through the caves and rivers. Plan about 2 to 3 hours."
+     "plan": true,
+     "txt": "Hoa Lu, the 10th-century capital — temples of the Dinh and Le kings."
     },
     {
-     "t": "12:45",
-     "plan": false,
-     "txt": "Lunch near Trang An."
+     "t": "11:30",
+     "plan": true,
+     "txt": "Buffet lunch (Vietnamese) — included."
     },
     {
-     "t": "14:00",
-     "plan": false,
-     "txt": "Mua Cave viewpoint. It is a climb of several hundred steps, so take water."
+     "t": "12:30",
+     "plan": true,
+     "txt": "Trang An sampan boat through the river caves, about 2 hours — included."
     },
     {
-     "t": "16:00",
-     "plan": false,
-     "txt": "Drive back to Hanoi."
+     "t": "15:00",
+     "plan": true,
+     "txt": "Cycling through the rice fields, then Mua Cave viewpoint. The viewpoint is about 500 steps — climb part-way or wait at the bottom."
     },
     {
-     "t": "18:30",
-     "plan": false,
-     "txt": "Back at the hotel. Pack a small overnight bag for the cruise tomorrow."
+     "t": "17:00",
+     "plan": true,
+     "txt": "Drive back to Hanoi. The order of stops can change on the day."
     },
     {
-     "t": "19:30",
+     "t": "19:00",
      "plan": false,
-     "txt": "Easy dinner near the hotel."
+     "txt": "About this time, back at the hotel. Dinner nearby, then pack — check-out tomorrow."
     }
    ],
    "travel": [
     {
-     "place": "Trang An (Ninh Binh)",
-     "how": "Private car with driver, about 2 to 2.5 hours each way. A small group tour with hotel pick-up is the cheaper option."
+     "place": "Hanoi to Ninh Binh",
+     "how": "Included: limousine from the hotel, about 2 hours each way."
+    },
+    {
+     "place": "Trang An boat",
+     "how": "Sampan rowed by a local boatwoman — included."
     },
     {
      "place": "Mua Cave viewpoint",
-     "how": "Short car or motorbike-taxi hop from Trang An, about 15 to 25 minutes. Keep the same driver for the day."
-    },
-    {
-     "place": "Back to the hotel",
-     "how": "Same car. Expect Hanoi evening traffic on the last stretch."
-    },
-    {
-     "place": "Hanoi to Ninh Binh (transfer)",
-     "how": "About 2 to 2.5 hours each way, per the sheet. Options: a private car with driver for the day, a small group tour, or a hotel-arranged car. A private car lets you set your own start time."
+     "how": "On the tour route. About 500 steps to the top; you can stop part-way."
     }
    ],
    "food": {
     "Lunch": [
-     "Local restaurants near Trang An serve goat meat and crispy rice (com chay)",
-     "Many day tours include lunch. Ask when you book"
+     "Buffet lunch on the tour — included",
+     "Crispy rice (com chay) is the local speciality; goat (de) is red meat"
     ],
     "Dinner": [
-     "Quan An Ngon near the hotel",
-     "Bun bo Nam Bo or pho for a light dinner after a long day"
+     "Cha ca at Cha Ca Thang Long",
+     "Pho at Pho Gia Truyen for a quick last-night dinner"
     ]
    },
    "bookings": [
     {
      "type": "Booking",
-     "detail": "Not booked in the sheet",
-     "flag": false
-    },
-    {
-     "type": "Booking",
-     "detail": "Choose car or tour and book it. Trang An boat tickets are usually sold at the dock or included in a tour",
+     "detail": "Ninh Binh day tour with limousine, guide, lunch and boat (Pelago / Viator)",
      "flag": false
     }
    ],
    "places": [
     "ninhbinh",
     "hanoi"
-   ]
-  },
-  {
-   "n": 3,
-   "date": "2026-12-18",
-   "label": "Fri 18 Dec",
-   "title": "Ha Long Bay overnight cruise",
-   "tagline": "A night among the islands of the emerald bay",
-   "city": "Ha Long Bay",
-   "country": "Vietnam",
-   "sleep": "On the cruise (Hanoi hotel is booked but unused)",
-   "hotel": "cruise",
-   "img": "Ha Long Bay, Vietnam, Islands.jpg",
-   "imgBy": "Vyacheslav Argenberg",
-   "schedule": [
-    {
-     "t": "08:00",
-     "plan": true,
-     "txt": "Check out of the hotel and leave big bags if the hotel will hold them. The sheet says check out, then cruise check-in. Typical cruise pick-ups from the Old Quarter are around 08:00."
-    },
-    {
-     "t": "11:30",
-     "plan": false,
-     "txt": "Reach the harbour and check in. Many cruises do this between 11:00 and 12:00."
-    },
-    {
-     "t": "12:30",
-     "plan": false,
-     "txt": "Board and have lunch while sailing."
-    },
-    {
-     "t": "14:30",
-     "plan": false,
-     "txt": "Kayaking and a cave visit. Swimming if the weather allows."
-    },
-    {
-     "t": "17:30",
-     "plan": false,
-     "txt": "Sunset on deck."
-    },
-    {
-     "t": "18:30",
-     "plan": false,
-     "txt": "Cooking demonstration, then dinner."
-    },
-    {
-     "t": "20:30",
-     "plan": false,
-     "txt": "Evening activities on board. Overnight on the cruise."
-    }
    ],
-   "travel": [
+   "booked": [
     {
-     "place": "Hotel to Ha Long harbour",
-     "how": "The cruise normally includes the bus or van from the Old Quarter, about 2.5 to 3 hours. Confirm the pick-up point when you book."
-    },
-    {
-     "place": "On the bay",
-     "how": "The cruise boat and its small tender boats and kayaks."
-    },
-    {
-     "place": "Hanoi to Ha Long (transfer)",
-     "how": "About 2.5 to 3 hours by road. Most cruises include the transfer from the Old Quarter."
+     "kind": "Day tour",
+     "title": "Ninh Binh: Hoa Lu, Trang An & Mua Cave",
+     "time": "Pick-up 08:00 · back early evening",
+     "meet": "Hotel pick-up in Hanoi (Old Quarter area). Confirm the time with the provider.",
+     "incl": [
+      "Limousine, three seats in the 2nd row requested",
+      "English guide",
+      "Entrance fees",
+      "Trang An sampan boat",
+      "Buffet lunch",
+      "Cycling"
+     ],
+     "note": [
+      "Tips are not included.",
+      "Mobile or paper ticket accepted."
+     ],
+     "contacts": [
+      {
+       "n": "VN Bike Tour (provider)",
+       "tel": "+84 888 022 900",
+       "wa": false
+      }
+     ],
+     "doc": "ninh Binh"
     }
-   ],
-   "food": {
-    "Lunch": [
-     "On the cruise"
-    ],
-    "Dinner": [
-     "On the cruise"
-    ]
-   },
-   "bookings": [
-    {
-     "type": "Booking",
-     "detail": "The sheet has no cruise booking details: operator, price, cabin, pick-up point, pick-up time or return time",
-     "flag": false
-    },
-    {
-     "type": "Booking",
-     "detail": "Hotel night of 18 Dec is paid in the Hanoi booking (16 to 19 Dec)",
-     "flag": false
-    },
-    {
-     "type": "Flag: Hanoi hotel is booked for this night",
-     "detail": "The hotel is booked 16 to 19 Dec, so the 18 Dec night is paid but unused. Ask the hotel about holding luggage and whether the night can be changed or kept as a room for the return.",
-     "flag": true
-    }
-   ],
-   "places": [
-    "halong"
    ]
   },
   {
    "n": 4,
    "date": "2026-12-19",
    "label": "Sat 19 Dec",
-   "title": "Cruise back, fly to Da Nang",
-   "tagline": "Sunrise on the bay, sunset on the Han River",
+   "title": "Fly to Da Nang",
+   "tagline": "A slow Hanoi morning, sunset on the Han River",
    "city": "Da Nang",
    "country": "Vietnam",
    "sleep": "Novotel Danang Premier Han River",
@@ -343,39 +445,39 @@ self.TRIP = {
    "imgBy": "Christophe95",
    "schedule": [
     {
-     "t": "06:30",
+     "t": "08:00",
      "plan": false,
-     "txt": "Breakfast and sunrise on the bay, if the cruise offers it."
+     "txt": "Slow breakfast. Last look around: the Opera House is next door, Hoan Kiem Lake 5 minutes away."
     },
     {
-     "t": "08:30",
+     "t": "10:30",
      "plan": false,
-     "txt": "To make the flight, you would need to be leaving the bay by about this time. The sheet says to allow about 3 hours for the road transfer."
+     "txt": "Check out. Grab or taxi to Noi Bai, domestic terminal (T1) — about 45–60 minutes. Not pre-booked."
     },
     {
-     "t": "11:30",
+     "t": "11:35",
      "plan": false,
-     "txt": "At Noi Bai airport for check-in, about 2 hours before the flight."
+     "txt": "At the airport, about 2 hours before. Vietjet: web check-in is compulsory; 20 kg check-in + 7 kg cabin each."
     },
     {
      "t": "13:35",
      "plan": true,
-     "txt": "Flight to Da Nang departs."
+     "txt": "Vietjet VJ 523 to Da Nang departs."
     },
     {
      "t": "14:55",
      "plan": true,
-     "txt": "Land in Da Nang."
+     "txt": "Land in Da Nang. Driver waits outside the arrival hall with a sign in Preeti's name (up to 2 hours)."
     },
     {
      "t": "15:45",
      "plan": false,
-     "txt": "Check in at the Novotel Danang Premier Han River."
+     "txt": "Check in at the Novotel Danang Premier Han River — 1-bedroom apartment with kitchen, breakfast included."
     },
     {
      "t": "17:00",
      "plan": false,
-     "txt": "Walk along the Han River and My Khe Beach."
+     "txt": "Walk along the Han River, then My Khe Beach."
     },
     {
      "t": "19:00",
@@ -385,17 +487,17 @@ self.TRIP = {
     {
      "t": "21:00",
      "plan": false,
-     "txt": "Dragon Bridge. The dragon fire and water show usually runs on weekend nights around 21:00. Check before you go."
+     "txt": "Dragon Bridge fire and water show (weekend nights, about 21:00 — today is Saturday)."
     }
    ],
    "travel": [
     {
-     "place": "Ha Long harbour to Noi Bai airport",
-     "how": "Cruise van or private car. About 3 hours per the sheet."
+     "place": "Hotel to Noi Bai airport (domestic T1)",
+     "how": "Grab or taxi, 45–60 minutes. Not pre-booked."
     },
     {
      "place": "Da Nang airport to the Novotel",
-     "how": "Grab or taxi, about 15 to 20 minutes."
+     "how": "Booked transfer — driver with a name sign."
     },
     {
      "place": "Han River promenade",
@@ -403,19 +505,11 @@ self.TRIP = {
     },
     {
      "place": "My Khe Beach",
-     "how": "Grab or taxi, about 10 to 15 minutes. Check the exact distance on a map."
+     "how": "Grab, about 10 minutes."
     },
     {
      "place": "Dragon Bridge",
-     "how": "Grab or taxi, about 5 to 10 minutes, or a walk along the river if the family likes it."
-    },
-    {
-     "place": "Ha Long to Noi Bai airport (transfer)",
-     "how": "About 3 hours by road, per the sheet."
-    },
-    {
-     "place": "Da Nang airport to hotel (transfer)",
-     "how": "A short ride, about 15 to 20 minutes by taxi or Grab."
+     "how": "Walk along the river, or a 5-minute Grab."
     }
    ],
    "food": {
@@ -424,36 +518,191 @@ self.TRIP = {
     ],
     "Dinner": [
      "Seafood near My Khe Beach (Hai San Be Man is a known one)",
-     "Mi Quang Ba Mua for the local noodle dish",
-     "Banh xeo at Banh Xeo Ba Duong"
+     "Mi Quang Ba Mua for the local noodle dish"
     ]
    },
    "bookings": [
     {
      "type": "Booking",
-     "detail": "Flight: Hanoi to Da Nang, booked on Scapia",
+     "detail": "Flight: Vietjet VJ 523 (Scapia)",
      "flag": false
     },
     {
      "type": "Booking",
-     "detail": "Hotel: Novotel Danang Premier Han River, 3 nights (19 to 22 Dec), booked on Agoda per the sheet",
+     "detail": "Airport transfer to the Novotel (Klook)",
      "flag": false
     },
     {
-     "type": "Flag: Cruise return may not fit the 13:35 flight",
-     "detail": "Operators describe a 2-day, 1-night Ha Long cruise as returning to Hanoi by late afternoon. The 13:35 flight needs you to leave the bay by about 08:30. Get the cruise return time from the operator before the cruise is paid, or ask about moving the flight to a later one. The cruise operator and times are not in the sheet.",
-     "flag": true
+     "type": "Booking",
+     "detail": "Hotel: Novotel Danang Premier Han River, 19–22 Dec, breakfast included (Scapia)",
+     "flag": false
+    },
+    {
+     "type": "Booking",
+     "detail": "Ride to Noi Bai airport: not booked — Grab",
+     "flag": false
     }
    ],
    "places": [
-    "halong",
+    "hanoi",
     "danang"
+   ],
+   "booked": [
+    {
+     "kind": "Flight",
+     "title": "Vietjet VJ 523 · Hanoi → Da Nang",
+     "time": "13:35 dep · 14:55 arr",
+     "meet": "Noi Bai domestic terminal (T1). Web check-in is compulsory.",
+     "incl": [
+      "20 kg check-in + 7 kg cabin each"
+     ],
+     "doc": "Hanoi to Da Nang"
+    },
+    {
+     "kind": "Airport transfer",
+     "title": "Da Nang airport → Novotel",
+     "time": "On landing (flight tracked)",
+     "meet": "Outside the arrival hall — staff hold a sign with Preeti's name.",
+     "incl": [
+      "7-seater, meet & greet",
+      "Waits up to 2 hours; then 100,000 VND an hour"
+     ],
+     "contacts": [
+      {
+       "n": "Vipsedan Danang",
+       "tel": "+84 901 557 567",
+       "wa": false
+      }
+     ],
+     "doc": "Danang to Novotel"
+    }
    ]
   },
   {
    "n": 5,
    "date": "2026-12-20",
    "label": "Sun 20 Dec",
+   "title": "Marble Mountains & Hoi An",
+   "tagline": "Caves, coconut boats and the lantern town after dark",
+   "city": "Hoi An",
+   "country": "Vietnam",
+   "sleep": "Novotel Danang Premier Han River",
+   "hotel": "danang",
+   "img": "Hoi An Full Moon Festival.jpg",
+   "imgBy": "Christophe95",
+   "schedule": [
+    {
+     "t": "08:00",
+     "plan": false,
+     "txt": "Breakfast. Free morning: My Khe Beach, or the Lady Buddha at Son Tra (see Hidden gems)."
+    },
+    {
+     "t": "12:15",
+     "plan": false,
+     "txt": "Light lunch near the hotel."
+    },
+    {
+     "t": "13:15",
+     "plan": true,
+     "txt": "Be in the Novotel lobby. Tour pick-up at 13:30 — small group, English guide."
+    },
+    {
+     "t": "14:00",
+     "plan": true,
+     "txt": "Marble Mountains, about 1 hr 15 min. The lift up is extra — about 15,000 VND per person each way, cash."
+    },
+    {
+     "t": "15:30",
+     "plan": true,
+     "txt": "Cam Thanh coconut village — basket-boat ride, about 45 minutes."
+    },
+    {
+     "t": "16:45",
+     "plan": true,
+     "txt": "Hoi An Ancient Town guided walk, about 1 hr 15 min — Japanese Bridge, old houses. Entry included."
+    },
+    {
+     "t": "18:15",
+     "plan": true,
+     "txt": "Dinner with the group — Indian & Vietnamese, included."
+    },
+    {
+     "t": "19:30",
+     "plan": true,
+     "txt": "Lanterns by the river. The river boat and floating lantern are not included on the shared tour — pay on the spot if the guide allows time."
+    },
+    {
+     "t": "21:00",
+     "plan": true,
+     "txt": "Back at the Novotel."
+    }
+   ],
+   "travel": [
+    {
+     "place": "Marble Mountains, Cam Thanh and Hoi An",
+     "how": "Included: tour car from the Novotel at 13:30, back at 21:00."
+    },
+    {
+     "place": "Lady Buddha, Son Tra (morning option)",
+     "how": "Grab, about 25 minutes each way."
+    }
+   ],
+   "food": {
+    "Lunch": [
+     "Mi Quang 1A in Da Nang",
+     "Banh xeo at Banh Xeo Ba Duong"
+    ],
+    "Dinner": [
+     "Dinner with the tour — included (Indian & Vietnamese)"
+    ]
+   },
+   "bookings": [
+    {
+     "type": "Booking",
+     "detail": "Marble Mountains & Hoi An afternoon tour with dinner (Klook)",
+     "flag": false
+    }
+   ],
+   "places": [
+    "danang",
+    "hoian"
+   ],
+   "booked": [
+    {
+     "kind": "Tour",
+     "title": "Marble Mountains & Hoi An afternoon tour with basket boat",
+     "time": "Pick-up 13:30 · back 21:00",
+     "meet": "Novotel Danang Premier Han River lobby.",
+     "incl": [
+      "Small group (up to 13), English guide",
+      "Marble Mountains, Cam Thanh coconut village, Hoi An Ancient Town entry",
+      "Basket-boat ride",
+      "Dinner (Indian & Vietnamese)"
+     ],
+     "note": [
+      "Not included: Marble Mountains lift (about 15,000 VND each way), Hoai River boat & floating lantern, electric shuttle into the old town — carry some VND cash.",
+      "Bring sunscreen, walking shoes and an umbrella."
+     ],
+     "contacts": [
+      {
+       "n": "Local operator",
+       "tel": "+84 905 942 689",
+       "wa": false
+      },
+      {
+       "n": "Local operator (2)",
+       "tel": "+84 899 209 912",
+       "wa": false
+      }
+     ],
+     "doc": "Hoi An"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "date": "2026-12-21",
+   "label": "Mon 21 Dec",
    "title": "Ba Na Hills and the Golden Bridge",
    "tagline": "A walk across the hands of the mountain",
    "city": "Ba Na Hills",
@@ -464,195 +713,123 @@ self.TRIP = {
    "imgBy": "Ray in Manila",
    "schedule": [
     {
-     "t": "07:15",
+     "t": "08:00",
      "plan": false,
      "txt": "Breakfast at the hotel."
     },
     {
-     "t": "07:45",
-     "plan": false,
-     "txt": "Ride to Ba Na Hills."
-    },
-    {
-     "t": "08:30",
-     "plan": false,
-     "txt": "First cable car up. The cable car ride is about 20 to 25 minutes."
-    },
-    {
      "t": "09:15",
      "plan": false,
-     "txt": "Golden Bridge before the crowds. A source suggests arriving before about 09:30 for thinner crowds."
+     "txt": "Grab to Klook's lounge, 2nd floor of 4U Beach Restaurant, 1C Vo Nguyen Giap — about 10–15 minutes. Be there by 09:45."
     },
     {
-     "t": "10:30",
-     "plan": false,
-     "txt": "French Village, Le Jardin d'Amour and the mountain viewpoints."
-    },
-    {
-     "t": "12:30",
+     "t": "10:00",
      "plan": true,
-     "txt": "Lunch at Fantasy Park, as the sheet says."
+     "txt": "Shuttle bus to Ba Na Hills departs (look for the Klook logo), about 45–60 minutes."
+    },
+    {
+     "t": "11:00",
+     "plan": false,
+     "txt": "Ba Na Hills entry + cable car — NOT included in the bus booking. Buy before (Klook) or at the counter. Cable car about 20–25 min."
+    },
+    {
+     "t": "11:45",
+     "plan": false,
+     "txt": "Golden Bridge first, then the viewpoints."
+    },
+    {
+     "t": "13:00",
+     "plan": true,
+     "txt": "Lunch at Fantasy Park or the French Village."
     },
     {
      "t": "14:00",
      "plan": false,
-     "txt": "Fantasy Park rides and indoor games."
+     "txt": "French Village, Le Jardin d'Amour, Fantasy Park rides and indoor games."
     },
     {
-     "t": "16:00",
+     "t": "17:00",
      "plan": false,
-     "txt": "Cable car down and ride back to Da Nang."
+     "txt": "Cable car down. Be at the Klook meeting point (Lane 506, Klook customer service point) by 17:45."
     },
     {
-     "t": "19:00",
+     "t": "18:00",
+     "plan": true,
+     "txt": "Shuttle back to Da Nang, drop at 4U Beach. Grab to the hotel."
+    },
+    {
+     "t": "19:30",
      "plan": false,
-     "txt": "Dinner near the hotel. Optional Dragon Bridge show at about 21:00 on weekends."
+     "txt": "Dinner, then pack — flight at 12:20 tomorrow."
     }
    ],
    "travel": [
     {
-     "place": "Ba Na Hills",
-     "how": "Grab or taxi round trip, a hotel car, or a tour with pick-up. About 45 to 60 minutes each way. Ask the driver to wait or book the return in advance."
+     "place": "Novotel to Klook's lounge, 4U Beach Restaurant",
+     "how": "Grab, 10–15 minutes. 1C Vo Nguyen Giap, by My Khe Beach."
+    },
+    {
+     "place": "Da Nang to Ba Na Hills",
+     "how": "Booked shuttle bus, 10:00 out, 18:00 back."
     },
     {
      "place": "Up the mountain",
-     "how": "Cable car from the base station, about 20 to 25 minutes. Walk between the Golden Bridge, French Village and Fantasy Park."
-    },
-    {
-     "place": "Da Nang to Ba Na Hills (transfer)",
-     "how": "About 45 to 60 minutes by road. Options: a Grab or taxi booked for the round trip, a hotel car, or a tour with pick-up."
+     "how": "Cable car from the base station, about 20–25 minutes. Ticket not yet bought."
     }
    ],
    "food": {
     "Lunch": [
-     "Fantasy Park, as the sheet says. Restaurants inside the park, pricey but easy"
+     "Fantasy Park or the French Village on Ba Na Hills — pricey but easy"
     ],
     "Dinner": [
      "Madame Lan: Vietnamese food by the river",
-     "Banh Xeo Ba Duong",
      "Seafood restaurant near the hotel"
     ]
    },
    "bookings": [
     {
+     "type": "Flag: Ba Na Hills tickets are not booked",
+     "detail": "Your Klook booking is only the bus. Buy the Ba Na Hills entry (includes the cable car and Golden Bridge) on Klook before the day, or at the counter.",
+     "flag": true
+    },
+    {
      "type": "Booking",
-     "detail": "Tickets are pending, to be booked by 7 Dec per the sheet",
+     "detail": "Round-trip shuttle bus to Ba Na Hills (Klook)",
      "flag": false
     },
     {
      "type": "Booking",
-     "detail": "The Golden Bridge is included in the standard Ba Na Hills ticket. Park hours are shown as 08:00 to 22:00, cable car 08:00 until evening. Check on the day",
+     "detail": "Ba Na Hills entry and cable car: NOT included — still to buy",
      "flag": false
     }
    ],
    "places": [
     "bana",
     "danang"
-   ]
-  },
-  {
-   "n": 6,
-   "date": "2026-12-21",
-   "label": "Mon 21 Dec",
-   "title": "Hoi An",
-   "tagline": "The lantern town after dark",
-   "city": "Hoi An",
-   "country": "Vietnam",
-   "sleep": "Novotel Danang Premier Han River",
-   "hotel": "danang",
-   "img": "Hoi An Full Moon Festival.jpg",
-   "imgBy": "Christophe95",
-   "schedule": [
-    {
-     "t": "09:00",
-     "plan": false,
-     "txt": "Free morning. My Khe Beach or a slow breakfast."
-    },
-    {
-     "t": "13:00",
-     "plan": false,
-     "txt": "Lunch in Da Nang."
-    },
-    {
-     "t": "14:30",
-     "plan": false,
-     "txt": "Ride to Hoi An. About 45 to 60 minutes."
-    },
-    {
-     "t": "15:30",
-     "plan": true,
-     "txt": "Ancient Town: Japanese Covered Bridge, Tan Ky Ancient House and Hoi An Market."
-    },
-    {
-     "t": "17:30",
-     "plan": true,
-     "txt": "Riverside at dusk. Lantern boat ride on the Thu Bon River."
-    },
-    {
-     "t": "18:30",
-     "plan": true,
-     "txt": "Vietnamese dinner in the old town."
-    },
-    {
-     "t": "19:45",
-     "plan": true,
-     "txt": "Night market and lanterns."
-    },
-    {
-     "t": "21:15",
-     "plan": false,
-     "txt": "Ride back to Da Nang."
-    }
    ],
-   "travel": [
+   "booked": [
     {
-     "place": "Hoi An Ancient Town",
-     "how": "Grab or taxi, about 45 to 60 minutes. Cars stop at the edge of the old town and you walk in."
-    },
-    {
-     "place": "Japanese Covered Bridge, Tan Ky House, Hoi An Market",
-     "how": "Walk inside the Ancient Town, each a few minutes apart."
-    },
-    {
-     "place": "Thu Bon River lantern boat",
-     "how": "Walk to the riverside boat landings."
-    },
-    {
-     "place": "Back to the hotel",
-     "how": "Grab or taxi. Book the ride back before 22:00."
-    },
-    {
-     "place": "Da Nang to Hoi An (transfer)",
-     "how": "About 45 to 60 minutes each way. Options: a Grab or taxi with a return booked, or a hotel car. Plan the ride back before 22:00."
+     "kind": "Shuttle bus",
+     "title": "Da Nang ⇄ Ba Na Hills round-trip bus",
+     "time": "Departs 10:00 · returns 18:00",
+     "meet": "Klook's lounge, 2nd floor of 4U Beach Restaurant, 1C Vo Nguyen Giap. Be there 15 min early — they won't call.",
+     "incl": [
+      "Shared 16-seater or bus with the Klook logo",
+      "Transfer only"
+     ],
+     "note": [
+      "Ba Na Hills entry / cable car is NOT included — buy it separately.",
+      "Return meet-up: Ba Na, Lane 506, Klook customer service point."
+     ],
+     "contacts": [
+      {
+       "n": "KPN Shuttle Bus",
+       "tel": "+84 79455899",
+       "wa": false
+      }
+     ],
+     "doc": "ba na hills"
     }
-   ],
-   "food": {
-    "Lunch": [
-     "Mi Quang 1A in Da Nang",
-     "Bun cha ca (fish cake noodle soup)",
-     "Banh mi at Banh Mi Phuong in Hoi An if you go earlier"
-    ],
-    "Dinner": [
-     "Cao lau and white rose dumplings in the old town",
-     "Morning Glory Original: Vietnamese menu with many choices",
-     "Night market snacks"
-    ]
-   },
-   "bookings": [
-    {
-     "type": "Booking",
-     "detail": "Not booked in the sheet. Ancient Town sites usually need an entry ticket, which covers several sites. Check at the gate",
-     "flag": false
-    },
-    {
-     "type": "Booking",
-     "detail": "Lantern boat: pay at the riverside on the evening",
-     "flag": false
-    }
-   ],
-   "places": [
-    "danang",
-    "hoian"
    ]
   },
   {
@@ -669,74 +846,71 @@ self.TRIP = {
    "imgBy": "Gurval Le Bouter",
    "schedule": [
     {
-     "t": "09:30",
+     "t": "09:00",
      "plan": false,
      "txt": "Breakfast and check out of the Novotel."
     },
     {
      "t": "10:00",
      "plan": false,
-     "txt": "Ride to Da Nang airport. Be there about 2 hours before."
+     "txt": "Grab to Da Nang airport, 15–20 minutes. Not pre-booked."
     },
     {
      "t": "12:20",
      "plan": true,
-     "txt": "Flight to Ho Chi Minh City departs."
+     "txt": "Vietjet VJ 639 to Ho Chi Minh City departs. Seats 5E, 5F and 6F."
     },
     {
      "t": "13:45",
      "plan": true,
-     "txt": "Land in Ho Chi Minh City."
+     "txt": "Land in Ho Chi Minh City (domestic). Driver waits outside the arrival hall with a sign in Preeti's name — up to 1 hour only."
     },
     {
-     "t": "15:00",
+     "t": "14:45",
      "plan": false,
-     "txt": "Check in at the New World Saigon Hotel."
+     "txt": "Check in at the New World Saigon Hotel (from 14:00)."
     },
     {
-     "t": "16:30",
-     "plan": true,
-     "txt": "Nguyen Hue Walking Street and Cafe Apartments."
+     "t": "15:45",
+     "plan": false,
+     "txt": "Central Post Office and Notre-Dame Cathedral, side by side — 10 min Grab. Book Street is right there."
     },
     {
-     "t": "18:00",
-     "plan": true,
-     "txt": "Saigon River at sunset, then Ben Thanh Market."
+     "t": "16:45",
+     "plan": false,
+     "txt": "Nguyen Hue Walking Street and the Cafe Apartments."
     },
     {
-     "t": "19:30",
-     "plan": true,
-     "txt": "Vietnamese dinner."
+     "t": "17:30",
+     "plan": false,
+     "txt": "Saigon River at sunset (Waterbus — see Hidden gems)."
+    },
+    {
+     "t": "19:00",
+     "plan": false,
+     "txt": "Ben Thanh Market area and dinner. Early night — 07:30 pick-up tomorrow."
     }
    ],
    "travel": [
     {
-     "place": "Da Nang airport",
-     "how": "Grab or taxi from the Novotel, about 15 to 20 minutes."
+     "place": "Novotel to Da Nang airport",
+     "how": "Grab, 15–20 minutes. Not pre-booked."
     },
     {
-     "place": "Tan Son Nhat airport to the hotel",
-     "how": "Grab or taxi, about 30 to 45 minutes."
+     "place": "Tan Son Nhat to the hotel",
+     "how": "Booked transfer — driver with a name sign."
+    },
+    {
+     "place": "Central Post Office and Notre-Dame",
+     "how": "Grab, about 10 minutes."
+    },
+    {
+     "place": "Nguyen Hue Walking Street",
+     "how": "Walk from the Post Office, about 10 minutes."
     },
     {
      "place": "Ben Thanh Market",
-     "how": "Walk from the hotel if it is near the market. Check the map, then about 5 to 15 minutes."
-    },
-    {
-     "place": "Nguyen Hue Walking Street and Cafe Apartments",
-     "how": "Walk or a short Grab, about 10 to 20 minutes."
-    },
-    {
-     "place": "Saigon River",
-     "how": "Short Grab, about 10 minutes, or walk down Nguyen Hue."
-    },
-    {
-     "place": "Hotel to Da Nang airport (transfer)",
-     "how": "About 15 to 20 minutes."
-    },
-    {
-     "place": "Tan Son Nhat airport to hotel (transfer)",
-     "how": "About 30 to 45 minutes by taxi or Grab, longer in traffic."
+     "how": "3 minutes' walk from the hotel."
     }
    ],
    "food": {
@@ -745,33 +919,81 @@ self.TRIP = {
      "Banh mi at Banh Mi Huynh Hoa when you arrive"
     ],
     "Dinner": [
-     "Nha Hang Ngon: street food dishes in a family-friendly villa",
      "Ben Thanh Street Food Market",
-     "Pho Hoa Pasteur for a simple dinner"
+     "Nha Hang Ngon: street food dishes in a family-friendly villa"
     ]
    },
    "bookings": [
     {
+     "type": "Flag: The driver waits only 1 hour",
+     "detail": "This transfer has 60 minutes' free waiting (others have 2 hours). If bags are slow, message Vipsedan SG.",
+     "flag": true
+    },
+    {
      "type": "Booking",
-     "detail": "Flight: Da Nang to Ho Chi Minh City, booked on Scapia",
+     "detail": "Flight: Vietjet VJ 639 (Scapia)",
      "flag": false
     },
     {
      "type": "Booking",
-     "detail": "Hotel: New World Saigon Hotel, 2 nights (22 to 24 Dec), booked on MMT per the sheet",
+     "detail": "Airport transfer to the hotel (Klook)",
+     "flag": false
+    },
+    {
+     "type": "Booking",
+     "detail": "Hotel: New World Saigon, 22–24 Dec, breakfast included (MakeMyTrip)",
+     "flag": false
+    },
+    {
+     "type": "Booking",
+     "detail": "Ride to Da Nang airport: not booked — Grab",
      "flag": false
     }
    ],
    "places": [
     "saigon"
+   ],
+   "booked": [
+    {
+     "kind": "Flight",
+     "title": "Vietjet VJ 639 · Da Nang → Ho Chi Minh City",
+     "time": "12:20 dep · 13:45 arr",
+     "meet": "Web check-in is compulsory.",
+     "incl": [
+      "Seats 5E, 5F, 6F",
+      "20 kg check-in + 7 kg cabin each"
+     ],
+     "doc": "Da Nang to Ho Chi Minh"
+    },
+    {
+     "kind": "Airport transfer",
+     "title": "Tan Son Nhat → New World Saigon Hotel",
+     "time": "On landing (flight tracked)",
+     "meet": "Domestic arrivals: outside the arrival hall at pillar A-09 (Terminal 1), or near Gate A2 if you land at Terminal 3. Sign with Preeti's name.",
+     "incl": [
+      "7-seater, meet & greet",
+      "Waits only 1 hour; then 120,000 VND an hour"
+     ],
+     "note": [
+      "Can't find the driver? Klook support at Lucky Cafe, near pillar 6, international arrivals."
+     ],
+     "contacts": [
+      {
+       "n": "Vipsedan SG",
+       "tel": "+84 708 224 676",
+       "wa": false
+      }
+     ],
+     "doc": "HCMC to Saigon"
+    }
    ]
   },
   {
    "n": 8,
    "date": "2026-12-23",
    "label": "Wed 23 Dec",
-   "title": "Ho Chi Minh City sightseeing",
-   "tagline": "History, boulevards and the last Vietnamese night",
+   "title": "Cu Chi Tunnels & Mekong Delta",
+   "tagline": "Underground history, then the river of nine dragons",
    "city": "Ho Chi Minh City",
    "country": "Vietnam",
    "sleep": "New World Saigon Hotel",
@@ -780,84 +1002,97 @@ self.TRIP = {
    "imgBy": "Balon Greyjoy",
    "schedule": [
     {
-     "t": "08:30",
-     "plan": true,
-     "txt": "Breakfast, then War Remnants Museum."
+     "t": "06:45",
+     "plan": false,
+     "txt": "Breakfast at the hotel."
     },
     {
-     "t": "10:45",
+     "t": "07:15",
      "plan": true,
-     "txt": "Independence Palace."
+     "txt": "Be in the lobby. Pick-up 07:30 by VIP limousine (max 9 guests); the operator reconfirms the time."
+    },
+    {
+     "t": "09:30",
+     "plan": true,
+     "txt": "Short stop at a lacquer workshop on the way."
+    },
+    {
+     "t": "10:00",
+     "plan": true,
+     "txt": "Cu Chi Tunnels with a guide. Crawling and the shooting range are optional; bullets are extra."
     },
     {
      "t": "12:30",
-     "plan": false,
-     "txt": "Lunch."
+     "plan": true,
+     "txt": "Lunch at a local restaurant — booked vegetarian, and you told them no pork, beef or ham (egg and chicken fine)."
     },
     {
      "t": "14:00",
      "plan": true,
-     "txt": "Central Post Office and the Notre-Dame Cathedral area."
+     "txt": "Mekong Delta: motor boat on the river, sampan through the canals, tropical fruit, honey tea and coconut candy."
     },
     {
-     "t": "16:00",
-     "plan": false,
-     "txt": "Free time and shopping. Pack for the flight tomorrow."
+     "t": "18:00",
+     "plan": true,
+     "txt": "Back at the hotel between 18:00 and 19:00."
     },
     {
-     "t": "19:00",
+     "t": "19:30",
      "plan": false,
-     "txt": "Dinner. Last night in Vietnam."
+     "txt": "Last Vietnamese dinner near the hotel. Pack for Bangkok."
     }
    ],
    "travel": [
     {
-     "place": "War Remnants Museum",
-     "how": "Grab or taxi, about 10 to 15 minutes."
-    },
-    {
-     "place": "Independence Palace",
-     "how": "Grab or taxi, about 10 minutes, or a longer walk."
-    },
-    {
-     "place": "Central Post Office and Notre-Dame Cathedral",
-     "how": "Grab, taxi, or walk if you want. About 10 minutes by car. They are next to each other."
-    },
-    {
-     "place": "Cu Chi Tunnels",
-     "how": "Half-day tour with hotel pick-up, or a private car. About 1.5 to 2 hours each way."
-    },
-    {
-     "place": "Cu Chi Tunnels option (transfer)",
-     "how": "About 60 to 70 km northwest of the city, 1.5 to 2 hours each way. Open 07:00 to 17:00 daily. A half-day tour leaves around 08:00 and is back around 13:00. Then do the Post Office and Cathedral in the afternoon and skip the museum and Palace, or do one of them."
+     "place": "Cu Chi Tunnels and Mekong Delta",
+     "how": "Included: VIP limousine from the hotel at 07:30, back by about 18:00–19:00."
     }
    ],
    "food": {
     "Lunch": [
-     "Pho Le or Pho Hoa Pasteur",
-     "Banh xeo at Banh Xeo 46A",
-     "A cafe near the Post Office"
+     "On the tour — vegetarian, included"
     ],
     "Dinner": [
      "Quan Bui Original: Vietnamese menu, good for sharing",
-     "Ben Thanh Street Food Market",
      "Rooftop dinner near the hotel for the last Vietnam night"
     ]
    },
    "bookings": [
     {
      "type": "Booking",
-     "detail": "Hotel booked through MMT per the sheet",
-     "flag": false
-    },
-    {
-     "type": "Booking",
-     "detail": "Cu Chi Tunnels: not booked. If you choose it, book a half-day tour with hotel pick-up",
+     "detail": "Cu Chi Tunnels & Mekong Delta VIP tour with lunch (Klook)",
      "flag": false
     }
    ],
    "places": [
     "saigon"
+   ],
+   "booked": [
+    {
+     "kind": "Day tour",
+     "title": "Cu Chi Tunnels & Mekong Delta — VIP small group",
+     "time": "Pick-up 07:30 · back 18:00–19:00",
+     "meet": "New World Saigon Hotel lobby (or the office at 123 Ly Tu Trong, District 1, if asked).",
+     "incl": [
+      "VIP limousine (max 9)",
+      "English guide",
+      "Entry tickets + water",
+      "Lunch (vegetarian booked)",
+      "Mekong boat, sampan, fruit & honey tea"
+     ],
+     "note": [
+      "Lots of walking and some stairs. Tunnel crawling is optional.",
+      "Tips and shooting-range bullets are extra."
+     ],
+     "contacts": [
+      {
+       "n": "Vietnam Adventure Tours (email)",
+       "tel": "booking@vietnamadventuretours.vn",
+       "wa": false
+      }
+     ],
+     "doc": "chu chi"
+    }
    ]
   },
   {
@@ -874,24 +1109,39 @@ self.TRIP = {
    "imgBy": "Vyacheslav Argenberg",
    "schedule": [
     {
+     "t": "09:00",
+     "plan": false,
+     "txt": "Breakfast and check out (before 12:00)."
+    },
+    {
      "t": "09:45",
      "plan": false,
-     "txt": "Check out and ride to Tan Son Nhat airport. International flight, so allow about 3 hours before departure."
+     "txt": "Grab to Tan Son Nhat, international terminal (T2), 30–45 minutes. Not pre-booked."
+    },
+    {
+     "t": "10:30",
+     "plan": false,
+     "txt": "At the airport, about 3 hours before. Vietjet web check-in is compulsory."
     },
     {
      "t": "13:25",
      "plan": true,
-     "txt": "Flight to Bangkok departs."
+     "txt": "Vietjet VJ 807 to Bangkok departs. Seats 5D, 5E and 5F."
     },
     {
      "t": "14:55",
      "plan": true,
-     "txt": "Land at Bangkok (BKK)."
+     "txt": "Land at Suvarnabhumi. After immigration, go to the arrival hall, 2nd floor, near Gate 4."
     },
     {
-     "t": "16:15",
+     "t": "15:45",
+     "plan": true,
+     "txt": "Meet the Klook sign (Thai Travel Service); the car takes 20–30 minutes to come round. Ride to the Westin, 45–90 minutes."
+    },
+    {
+     "t": "17:00",
      "plan": false,
-     "txt": "Ride to the Westin Grand and check in."
+     "txt": "Check in at the Westin Grande (from 15:00). Deposit THB 1,500 per night on a card."
     },
     {
      "t": "18:00",
@@ -901,21 +1151,17 @@ self.TRIP = {
     {
      "t": "19:30",
      "plan": false,
-     "txt": "Dinner near the hotel."
+     "txt": "Dinner near the hotel — Terminal 21 is next door."
     }
    ],
    "travel": [
     {
-     "place": "Tan Son Nhat airport",
-     "how": "Grab or taxi, about 30 to 45 minutes. Leave by 09:45."
+     "place": "Hotel to Tan Son Nhat (international T2)",
+     "how": "Grab, 30–45 minutes. Not pre-booked."
     },
     {
-     "place": "Bangkok airport (BKK) to the Westin Grand",
-     "how": "Taxi or Grab, typically 45 to 90 minutes. The airport rail link plus BTS is the alternative."
-    },
-    {
-     "place": "Bangkok airport to hotel (transfer)",
-     "how": "Typically 45 to 90 minutes by taxi or Grab depending on traffic. The sheet gives only \"Westin Grand\", with no address, so confirm which hotel and area before booking a transfer."
+     "place": "Suvarnabhumi to the Westin",
+     "how": "Booked transfer, 45–90 minutes depending on traffic."
     }
    ],
    "food": {
@@ -923,35 +1169,78 @@ self.TRIP = {
      "Lunch at the airport before the 13:25 flight"
     ],
     "Dinner": [
-     "Hotel restaurants for an easy first evening",
-     "Mall food courts near the hotel, such as Terminal 21 if the hotel is on Sukhumvit",
-     "Check the hotel area first. The sheet has no address"
+     "Pier 21 food court at Terminal 21, next to the hotel",
+     "Hotel restaurants for an easy first evening"
     ]
    },
    "bookings": [
     {
-     "type": "Booking",
-     "detail": "Flight: Ho Chi Minh City to Bangkok, booked on Scapia",
-     "flag": false
-    },
-    {
-     "type": "Booking",
-     "detail": "Hotel: Westin Grand, 2 nights (24 to 26 Dec), booked on Agoda per the sheet",
-     "flag": false
-    },
-    {
-     "type": "Booking",
-     "detail": "Thailand Digital Arrival Card (TDAC): the sheet says it can be submitted up to 72 hours before arrival, so from the afternoon of Mon 21 Dec. Link: https://tdac.immigration.go.th/",
-     "flag": false
-    },
-    {
-     "type": "Flag: Sheet mentions a late evening flight",
-     "detail": "The plan text says \"relax and late evening flight to Bangkok\", but the time column says 13:25 to 14:55. This plan uses 13:25. Check the ticket.",
+     "type": "Flag: Westin: pay before Sun 20 Dec, 23:59 India time",
+     "detail": "The MakeMyTrip voucher says the ‘pay now’ rate must be paid by then or the booking is cancelled automatically. Also: the hotel charges an extra-person fee for the 3rd adult, and a THB 1,500 per night deposit.",
      "flag": true
+    },
+    {
+     "type": "Booking",
+     "detail": "Flight: Vietjet VJ 807 (Scapia)",
+     "flag": false
+    },
+    {
+     "type": "Booking",
+     "detail": "Airport transfer to the Westin (Klook)",
+     "flag": false
+    },
+    {
+     "type": "Booking",
+     "detail": "Hotel: The Westin Grande Sukhumvit, 24–26 Dec, breakfast included (MakeMyTrip)",
+     "flag": false
+    },
+    {
+     "type": "Booking",
+     "detail": "Ride to Tan Son Nhat: not booked — Grab",
+     "flag": false
+    },
+    {
+     "type": "Booking",
+     "detail": "Thailand Digital Arrival Card (TDAC): from Mon 21 Dec at tdac.immigration.go.th",
+     "flag": false
     }
    ],
    "places": [
     "bangkok"
+   ],
+   "booked": [
+    {
+     "kind": "Flight",
+     "title": "Vietjet VJ 807 · Ho Chi Minh City → Bangkok",
+     "time": "13:25 dep · 14:55 arr",
+     "meet": "Tan Son Nhat international terminal (T2). Web check-in is compulsory.",
+     "incl": [
+      "Seats 5D, 5E, 5F",
+      "20 kg check-in + 7 kg cabin each"
+     ],
+     "doc": "HCMC to BKK"
+    },
+    {
+     "kind": "Airport transfer",
+     "title": "Suvarnabhumi → The Westin Grande Sukhumvit",
+     "time": "On landing (flight tracked)",
+     "meet": "Arrival hall, 2nd floor, near Gate 4. Look for the Klook sign with the operator's name and show the voucher.",
+     "incl": [
+      "Meet & greet",
+      "Waits up to 2 hours; then 300 baht an hour"
+     ],
+     "note": [
+      "The car can't wait at the kerb — expect 20–30 minutes while it comes round."
+     ],
+     "contacts": [
+      {
+       "n": "Thai Travel Service",
+       "tel": "+66 82 450 2777",
+       "wa": false
+      }
+     ],
+     "doc": "BKK to Westin"
+    }
    ]
   },
   {
@@ -968,52 +1257,81 @@ self.TRIP = {
    "imgBy": "Preecha.MJ",
    "schedule": [
     {
-     "t": "08:30",
+     "t": "08:00",
      "plan": false,
-     "txt": "Breakfast, then ride to the Grand Palace and Wat Pho. Go early for lighter crowds. Dress covers shoulders and knees."
+     "txt": "Breakfast."
     },
     {
-     "t": "12:30",
+     "t": "08:45",
      "plan": false,
-     "txt": "Lunch near the river."
+     "txt": "BTS from Asok to Saphan Taksin (change at Siam), about 25 minutes. Exit to Sathorn Pier."
     },
     {
-     "t": "14:00",
+     "t": "09:15",
+     "plan": true,
+     "txt": "At the Chao Phraya Tourist Boat counter, show the QR codes and get today's river passes — 3 people, 2 vouchers."
+    },
+    {
+     "t": "09:30",
+     "plan": true,
+     "txt": "Boat to Tha Chang pier (Grand Palace). Boats about every 30 minutes."
+    },
+    {
+     "t": "09:45",
      "plan": false,
-     "txt": "Chao Phraya river boat and a temple or two."
+     "txt": "Grand Palace and the Emerald Buddha. Cover shoulders and knees. Christmas Day — expect crowds."
+    },
+    {
+     "t": "12:15",
+     "plan": false,
+     "txt": "Lunch near Tha Maharaj pier."
+    },
+    {
+     "t": "13:30",
+     "plan": false,
+     "txt": "Wat Pho and the Reclining Buddha — a 10-minute walk from the palace."
+    },
+    {
+     "t": "15:00",
+     "plan": true,
+     "txt": "Boat across to Wat Arun pier. Temple of Dawn."
     },
     {
      "t": "16:30",
-     "plan": false,
-     "txt": "Back to the hotel to rest."
+     "plan": true,
+     "txt": "Boat to Ratchawongse pier for Talat Noi and Chinatown. Last boats run until about 18:30–19:15."
     },
     {
-     "t": "18:30",
+     "t": "18:00",
      "plan": false,
-     "txt": "Chinatown (Yaowarat) for street food in the evening."
+     "txt": "Yaowarat street food for dinner."
     },
     {
-     "t": "21:00",
+     "t": "20:30",
      "plan": false,
-     "txt": "Back at the hotel."
+     "txt": "MRT from Wat Mangkon to Sukhumvit — back at the hotel in about 25 minutes."
     }
    ],
    "travel": [
     {
-     "place": "Grand Palace and Wat Pho",
-     "how": "Grab or taxi, 30 to 60 minutes. Or BTS to Saphan Taksin, then a river boat to Tha Tien pier."
+     "place": "Hotel to Sathorn Pier",
+     "how": "BTS Asok → Siam → Saphan Taksin (exit 2 to the pier), about 25 minutes."
     },
     {
-     "place": "Chao Phraya river boat",
-     "how": "Boat from Central Pier. Tickets at the pier."
+     "place": "Grand Palace and Wat Pho",
+     "how": "River boat to Tha Chang pier; Wat Pho is a 10-minute walk."
+    },
+    {
+     "place": "Wat Arun",
+     "how": "River boat to Wat Arun pier."
     },
     {
      "place": "Chinatown (Yaowarat)",
-     "how": "MRT to Wat Mangkon, or a Grab or taxi."
+     "how": "River boat to Ratchawongse pier, or MRT Wat Mangkon."
     },
     {
-     "place": "Around the city (transfer)",
-     "how": "Grab, taxi, BTS Skytrain or MRT. River boats run on the Chao Phraya. Choose once you confirm the hotel area."
+     "place": "Back to the hotel",
+     "how": "MRT Wat Mangkon → Sukhumvit, about 25 minutes."
     }
    ],
    "food": {
@@ -1029,17 +1347,41 @@ self.TRIP = {
    "bookings": [
     {
      "type": "Booking",
-     "detail": "Nothing booked or listed in the sheet",
+     "detail": "Chao Phraya Tourist Boat day passes for all three (Pelago + Preeti's e-ticket)",
      "flag": false
     },
     {
      "type": "Booking",
-     "detail": "Check Grand Palace hours and entry on the day. Christmas Day can be busy",
+     "detail": "Grand Palace, Wat Pho, Wat Arun: buy at the gate",
      "flag": false
     }
    ],
    "places": [
     "bangkok"
+   ],
+   "booked": [
+    {
+     "kind": "River pass",
+     "title": "Chao Phraya Tourist Boat — 1-day hop-on hop-off",
+     "time": "All day · about 09:00 to 19:00",
+     "meet": "Show the QR code at any Chao Phraya Tourist Boat counter except Asiatique — easiest is Sathorn Pier (BTS Saphan Taksin).",
+     "incl": [
+      "3 passes on 2 vouchers: one for 2 people (Pelago) + Preeti's own e-ticket",
+      "Boats about every 30 minutes, 9 piers"
+     ],
+     "note": [
+      "Sathorn → Phra Arthit 09:00–19:15; back 08:30–18:30.",
+      "Piers: Sathorn, ICONSIAM, Ratchawongse (Chinatown), Rajinee, Wat Arun, Tha Chang (Grand Palace), Tha Maharaj, Prannok, Phra Arthit."
+     ],
+     "contacts": [
+      {
+       "n": "Local agency",
+       "tel": "+66 2 024 1342",
+       "wa": false
+      }
+     ],
+     "doc": "praya"
+    }
    ]
   },
   {
@@ -1078,7 +1420,7 @@ self.TRIP = {
     {
      "t": "22:15",
      "plan": true,
-     "txt": "Thai Airways flight home departs."
+     "txt": "Thai Airways TG 351 departs. Seats 43A, 43B, 43C. 1 bag of 23 kg each."
     },
     {
      "t": "01:20",
@@ -1109,18 +1451,40 @@ self.TRIP = {
    },
    "bookings": [
     {
+     "type": "Flag: Insurance ends at midnight on 26 Dec",
+     "detail": "Your HDFC ERGO policies run to 26/12/2026 midnight, but TG 351 lands at 01:20 on 27 Dec. Ask Policybazaar whether that is covered or extend by a day.",
+     "flag": true
+    },
+    {
      "type": "Booking",
-     "detail": "Flight: Thai Airways",
+     "detail": "Flight: Thai Airways TG 351",
      "flag": false
     },
     {
      "type": "Booking",
-     "detail": "The sheet says the flight lands at 1.2, which I read as 01:20 on Sun 27 Dec. Confirm on the ticket",
+     "detail": "Ride to the airport: not booked — ask the Westin, or a car for the outlet option",
      "flag": false
     }
    ],
    "places": [
     "bangkok"
+   ],
+   "booked": [
+    {
+     "kind": "Flight",
+     "title": "Thai Airways TG 351 · Bangkok → Mumbai",
+     "time": "22:15 dep · 01:20 arr (Sun 27 Dec)",
+     "meet": "Suvarnabhumi. Arrives Mumbai T2.",
+     "incl": [
+      "Seats 43A, 43B, 43C",
+      "1 bag of 23 kg each",
+      "Meals: Hindu meal for Dhruv and Preeti; child meal for Kavin"
+     ],
+     "note": [
+      "Kavin has a child meal booked — change it to a Hindu meal on the Thai Airways site if you'd like."
+     ],
+     "doc": "BKK-MUM"
+    }
    ]
   }
  ],
@@ -1130,36 +1494,28 @@ self.TRIP = {
    "city": "Hanoi",
    "name": "Thang Long Opera Hotel",
    "dates": "Wed 16 – Sat 19 Dec · 3 nights",
-   "via": "Agoda",
+   "via": "Scapia",
    "address": "1C Tong Dan Street, Hoan Kiem, Hanoi",
    "local": "Khách sạn Thăng Long Opera\n1C Tông Đản, Hoàn Kiếm, Hà Nội",
    "phone": "+84 24 3824 4775",
    "map": "Thang Long Opera Hotel, 1C Tong Dan, Hanoi",
-   "note": "About 5–7 minutes' walk to Hoan Kiem Lake and the Opera House. Night of 18 Dec is paid but you'll be on the cruise — ask the hotel to hold your big bags."
-  },
-  {
-   "id": "cruise",
-   "city": "Ha Long Bay",
-   "name": "Overnight cruise (to be booked)",
-   "dates": "Fri 18 – Sat 19 Dec · 1 night",
-   "via": "Not booked yet",
-   "address": "Operator, pick-up point and return time not yet in the plan",
-   "local": "",
-   "phone": "",
-   "map": "Ha Long International Cruise Port",
-   "note": "Confirm the return time before you pay. The 13:35 flight on 19 Dec needs you to leave the bay by about 08:30."
+   "room": "Deluxe Double or Twin · breakfast included",
+   "note": "About 5–7 minutes' walk to Hoan Kiem Lake and the Opera House. Both day tours pick you up here.",
+   "doc": "Thang thang"
   },
   {
    "id": "danang",
    "city": "Da Nang",
    "name": "Novotel Danang Premier Han River",
    "dates": "Sat 19 – Tue 22 Dec · 3 nights",
-   "via": "Agoda",
+   "via": "Scapia",
    "address": "36 Bach Dang Street, Hai Chau, Da Nang",
    "local": "Khách sạn Novotel Danang Premier Han River\n36 Bạch Đằng, Hải Châu, Đà Nẵng",
    "phone": "",
    "map": "Novotel Danang Premier Han River, 36 Bach Dang, Da Nang",
-   "note": "On the west bank of the Han River. Rooftop bar SKY36 on the top floors. About 6 km from the airport."
+   "room": "1-bedroom apartment with living room, full kitchen, bathtub, king bed · breakfast included",
+   "note": "On the west bank of the Han River. Rooftop bar SKY36 on the top floors. About 6 km from the airport.",
+   "doc": "Novotel_Da nang"
   },
   {
    "id": "saigon",
@@ -1171,36 +1527,43 @@ self.TRIP = {
    "local": "Khách sạn New World Sài Gòn\n76 Lê Lai, Bến Thành, Quận 1, TP. Hồ Chí Minh",
    "phone": "+84 28 3822 8888",
    "map": "New World Saigon Hotel, 76 Le Lai, District 1",
-   "note": "Ben Thanh Market is about 3 minutes' walk. Nguyen Hue Walking Street and the Post Office are a short Grab ride."
+   "room": "Premier Twin Room · breakfast included · check-in 14:00, check-out 12:00",
+   "note": "Ben Thanh Market is about 3 minutes' walk. Booking is non-refundable.",
+   "doc": "new_World"
   },
   {
    "id": "bangkok",
    "city": "Bangkok",
    "name": "The Westin Grande Sukhumvit",
    "dates": "Thu 24 – Sat 26 Dec · 2 nights",
-   "via": "Agoda",
+   "via": "MakeMyTrip",
    "address": "259 Soi Sukhumvit 19, Khlong Toei Nuea, Watthana, Bangkok 10110",
    "local": "โรงแรมเดอะ เวสทิน แกรนด์ สุขุมวิท\n259 ซอยสุขุมวิท 19 แขวงคลองเตยเหนือ เขตวัฒนา กรุงเทพฯ 10110",
-   "phone": "",
+   "phone": "+66 2 207 8000",
    "map": "The Westin Grande Sukhumvit, 259 Sukhumvit 19, Bangkok",
-   "note": "Asok area, next to Terminal 21 mall (Pier 21 food court). BTS Asok and MRT Sukhumvit stations are a short walk — MRT goes straight to Sanam Chai for the Grand Palace and Wat Mangkon for Chinatown."
+   "room": "Deluxe, 2 double beds, city view · breakfast included · check-in 15:00, check-out 12:00",
+   "note": "Pay the MakeMyTrip ‘pay now’ rate before 20 Dec, 23:59 India time, or it auto-cancels. Extra-person fee for the 3rd adult and THB 1,500/night deposit at the hotel. Next to Terminal 21; BTS Asok and MRT Sukhumvit a short walk.",
+   "doc": "Westin Grande"
   }
  ],
  "flights": [
   {
    "day": 1,
    "date": "Wed 16 Dec",
-   "from": "Home (India)",
-   "fromCode": "IND",
+   "from": "Mumbai",
+   "fromCode": "BOM",
    "to": "Hanoi",
    "toCode": "HAN",
    "dep": "04:10",
-   "depTz": "India time",
+   "depTz": "India time · T2",
    "arr": "10:00",
-   "arrTz": "Hanoi time",
-   "airline": "IndiGo",
-   "via": "IndiGo app",
-   "flag": "Sheet wrote 4.1 and 10 — read as 04:10 and 10:00. Confirm on the ticket."
+   "arrTz": "Hanoi time · T2",
+   "airline": "IndiGo 6E 1637",
+   "via": "IndiGo",
+   "seats": "30D · 30E · 30F",
+   "bags": "30 kg check-in + 7 kg cabin",
+   "flag": "",
+   "doc": "Mumbai to Hanoi"
   },
   {
    "day": 4,
@@ -1211,9 +1574,12 @@ self.TRIP = {
    "toCode": "DAD",
    "dep": "13:35",
    "arr": "14:55",
-   "airline": "",
+   "airline": "Vietjet VJ 523",
    "via": "Scapia",
-   "flag": "Cruise return may not fit this flight — see Day 4."
+   "seats": "chosen at check-in",
+   "bags": "20 kg check-in + 7 kg cabin",
+   "flag": "Web check-in is compulsory on Vietjet.",
+   "doc": "Hanoi to Da Nang"
   },
   {
    "day": 7,
@@ -1224,9 +1590,12 @@ self.TRIP = {
    "toCode": "SGN",
    "dep": "12:20",
    "arr": "13:45",
-   "airline": "",
+   "airline": "Vietjet VJ 639",
    "via": "Scapia",
-   "flag": ""
+   "seats": "5E · 5F · 6F",
+   "bags": "20 kg check-in + 7 kg cabin",
+   "flag": "Web check-in is compulsory on Vietjet.",
+   "doc": "Da Nang to Ho Chi Minh"
   },
   {
    "day": 9,
@@ -1237,23 +1606,29 @@ self.TRIP = {
    "toCode": "BKK",
    "dep": "13:25",
    "arr": "14:55",
-   "airline": "",
+   "airline": "Vietjet VJ 807",
    "via": "Scapia",
-   "flag": "Plan text says 'late evening flight' but the time column says 13:25. Check the ticket."
+   "seats": "5D · 5E · 5F",
+   "bags": "20 kg check-in + 7 kg cabin",
+   "flag": "Web check-in is compulsory on Vietjet.",
+   "doc": "HCMC to BKK"
   },
   {
    "day": 11,
    "date": "Sat 26 Dec",
    "from": "Bangkok",
    "fromCode": "BKK",
-   "to": "Home (India)",
-   "toCode": "IND",
+   "to": "Mumbai",
+   "toCode": "BOM",
    "dep": "22:15",
    "arr": "01:20",
-   "arrTz": "Sun 27 Dec, India time",
-   "airline": "Thai Airways",
-   "via": "",
-   "flag": "Sheet wrote 1.2 — read as 01:20. Confirm on the ticket."
+   "arrTz": "Sun 27 Dec, India time · T2",
+   "airline": "Thai Airways TG 351",
+   "via": "Thai Airways",
+   "seats": "43A · 43B · 43C",
+   "bags": "1 bag of 23 kg each",
+   "flag": "",
+   "doc": "BKK-MUM"
   }
  ],
  "places": [
@@ -1378,7 +1753,7 @@ self.TRIP = {
    "where": "35 Trang Tien Street, between the Opera House and the lake",
    "time": "15–20 min",
    "when": "Any evening",
-   "fits": "Day 2 after dinner, or on the Day 1 lake walk",
+   "fits": "Day 2 evening after the cruise, or on the Day 1 lake walk",
    "cost": "Around 15,000–30,000 VND",
    "effort": "Flat, easy",
    "map": "Kem Trang Tien 35 Trang Tien Hanoi",
@@ -1446,7 +1821,7 @@ self.TRIP = {
    "id": "nb-hoalu",
    "city": "Ninh Binh",
    "days": [
-    2
+    3
    ],
    "cat": "Culture",
    "name": "Hoa Lư ancient capital",
@@ -1455,7 +1830,7 @@ self.TRIP = {
    "where": "Truong Yen, about 10–15 min drive from Trang An",
    "time": "45–90 min",
    "when": "Open daily about 7:00–17:30",
-   "fits": "Day 2, 14:00 — instead of (or before) Mua Cave",
+   "fits": "Day 3 — already on your Ninh Binh tour",
    "cost": "About 20,000 VND per person",
    "effort": "Flat courtyards, no climbing",
    "map": "Hoa Lu Ancient Capital Ninh Binh",
@@ -1465,7 +1840,7 @@ self.TRIP = {
    "id": "nb-baidinh",
    "city": "Ninh Binh",
    "days": [
-    2
+    3
    ],
    "cat": "Culture",
    "name": "Bái Đính Pagoda",
@@ -1474,7 +1849,7 @@ self.TRIP = {
    "where": "Gia Sinh, about 20 min drive from Trang An",
    "time": "1.5–2 hrs",
    "when": "Afternoon",
-   "fits": "Day 2 afternoon, instead of Mua Cave (ask your driver)",
+   "fits": "Day 3 — ask the guide; may not fit the tour route",
    "cost": "Entry free; electric cart is paid",
    "effort": "Long walks, some steps; carts help",
    "map": "Bai Dinh Pagoda Ninh Binh",
@@ -1484,8 +1859,7 @@ self.TRIP = {
    "id": "hl-village",
    "city": "Ha Long Bay",
    "days": [
-    3,
-    4
+    2
    ],
    "cat": "Experience",
    "name": "Floating fishing village by bamboo boat",
@@ -1494,7 +1868,7 @@ self.TRIP = {
    "where": "On the bay — depends on route",
    "time": "About 1 hr",
    "when": "Usually afternoon of day 1",
-   "fits": "Day 3 — ask the cruise when you book which village and activities are included",
+   "fits": "Day 2 — ask the crew which stops are included",
    "cost": "Often included; sometimes a small extra",
    "effort": "Sit-down boat ride",
    "map": "Vung Vieng fishing village Ha Long",
@@ -1503,9 +1877,7 @@ self.TRIP = {
   {
    "id": "hl-sunrise",
    "city": "Ha Long Bay",
-   "days": [
-    4
-   ],
+   "days": [],
    "cat": "Experience",
    "name": "Sunrise and tai chi on the top deck",
    "why": "The bay is at its most magical at first light, before the day boats arrive. Most cruises run an early tai-chi session on deck — worth setting an alarm for.",
@@ -1522,8 +1894,7 @@ self.TRIP = {
    "id": "dn-marble",
    "city": "Da Nang",
    "days": [
-    5,
-    6
+    5
    ],
    "cat": "Nature",
    "name": "Marble Mountains — take the lift up",
@@ -1532,7 +1903,7 @@ self.TRIP = {
    "where": "81 Huyen Tran Cong Chua, about 9 km south of the city",
    "time": "1.5 hrs",
    "when": "Open daily about 7:00–17:30",
-   "fits": "Day 6, 11:00–12:30 after the Lady Buddha — then lunch and on to Hoi An",
+   "fits": "Day 5 — already on your afternoon tour (lift is extra)",
    "cost": "40,000 VND entry + 15,000 VND lift one way",
    "effort": "Lift up; some cave steps inside",
    "map": "Marble Mountains Da Nang elevator",
@@ -1542,7 +1913,7 @@ self.TRIP = {
    "id": "dn-ladybuddha",
    "city": "Da Nang",
    "days": [
-    6
+    5
    ],
    "cat": "Views",
    "name": "Lady Buddha, Linh Ứng Pagoda (Sơn Trà)",
@@ -1551,7 +1922,7 @@ self.TRIP = {
    "where": "Hoang Sa road, Son Tra peninsula — about 10 km from the Dragon Bridge",
    "time": "1–1.5 hrs",
    "when": "Open about 6:00–21:00; mornings are best",
-   "fits": "Day 6 free morning, 9:00–11:00",
+   "fits": "Day 5 free morning, 09:00–11:30, before the 13:30 tour pick-up",
    "cost": "Free",
    "effort": "Gentle paths, a few steps",
    "map": "Linh Ung Pagoda Son Tra Da Nang",
@@ -1572,7 +1943,7 @@ self.TRIP = {
    "where": "Bach Dang / Tran Phu, on the river near the hotel",
    "time": "30–45 min",
    "when": "Daytime",
-   "fits": "Day 6 morning, or before lunch",
+   "fits": "Day 5 morning, or Day 6 evening",
    "cost": "Free to walk",
    "effort": "Flat, can be crowded",
    "map": "Han Market Da Nang",
@@ -1603,8 +1974,7 @@ self.TRIP = {
    "id": "dn-lovelock",
    "city": "Da Nang",
    "days": [
-    4,
-    5
+    4
    ],
    "cat": "Views",
    "name": "Dragon-carp statue & Love Lock Bridge",
@@ -1613,7 +1983,7 @@ self.TRIP = {
    "where": "Tran Hung Dao, east bank of the Han River",
    "time": "30 min",
    "when": "Evening, before the 21:00 weekend show",
-   "fits": "Day 4 (Sat) or Day 5 (Sun) at 20:15",
+   "fits": "Day 4 (Sat) at about 20:15, before the Dragon Bridge show",
    "cost": "Free",
    "effort": "Flat, easy",
    "map": "Love Lock Bridge Da Nang",
@@ -1623,7 +1993,7 @@ self.TRIP = {
    "id": "ha-basket",
    "city": "Hoi An",
    "days": [
-    6
+    5
    ],
    "cat": "Experience",
    "name": "Basket boats in the coconut forest",
@@ -1632,7 +2002,7 @@ self.TRIP = {
    "where": "Cam Thanh, about 5 km from the old town",
    "time": "45 min–1 hr",
    "when": "Afternoon, before the old town",
-   "fits": "Day 6 at 14:30, then into the old town at 15:30",
+   "fits": "Day 5 — already on your tour at Cam Thanh",
    "cost": "About 150,000–200,000 VND per person (shared boat)",
    "effort": "Sit-down boat; step in carefully",
    "map": "Bay Mau Coconut Forest Cam Thanh Hoi An",
@@ -1642,7 +2012,7 @@ self.TRIP = {
    "id": "ha-precious",
    "city": "Hoi An",
    "days": [
-    6
+    5
    ],
    "cat": "Culture",
    "name": "Precious Heritage Museum",
@@ -1651,7 +2021,7 @@ self.TRIP = {
    "where": "26 Phan Boi Chau, east side of the old town",
    "time": "45 min",
    "when": "Open daily 8:00–20:00",
-   "fits": "Day 6, between the old-town sights and the lantern boat",
+   "fits": "Day 5, if the guide gives free time in the old town",
    "cost": "Free",
    "effort": "Flat, indoors",
    "map": "Precious Heritage Museum 26 Phan Boi Chau Hoi An",
@@ -1661,7 +2031,7 @@ self.TRIP = {
    "id": "ha-faifo",
    "city": "Hoi An",
    "days": [
-    6
+    5
    ],
    "cat": "Café",
    "name": "Rooftop view at Faifo Coffee",
@@ -1670,7 +2040,7 @@ self.TRIP = {
    "where": "130 Tran Phu, old town",
    "time": "30 min",
    "when": "Around 17:00, before the lantern boat",
-   "fits": "Day 6 at 17:00",
+   "fits": "Day 5, if there is free time in the old town",
    "cost": "Price of a drink",
    "effort": "A few flights of stairs to the roof",
    "map": "Faifo Coffee 130 Tran Phu Hoi An",
@@ -1679,9 +2049,7 @@ self.TRIP = {
   {
    "id": "ha-comga",
    "city": "Hoi An",
-   "days": [
-    6
-   ],
+   "days": [],
    "cat": "Food",
    "name": "Hoi An chicken rice at Cơm Gà Bà Buội",
    "local": "Cơm gà Bà Buội, 22 Phan Châu Trinh",
@@ -1699,8 +2067,7 @@ self.TRIP = {
    "id": "sg-waterbus",
    "city": "Ho Chi Minh City",
    "days": [
-    7,
-    8
+    7
    ],
    "cat": "Experience",
    "name": "Sunset ride on the Saigon Waterbus",
@@ -1708,7 +2075,7 @@ self.TRIP = {
    "where": "Bach Dang pier, 10B Ton Duc Thang, at the river end of Nguyen Hue",
    "time": "About 1 hr return",
    "when": "Leave around 17:30; runs Mon–Fri 7:00–21:00",
-   "fits": "Day 7 at 17:30 — your 'Saigon River at sunset' slot",
+   "fits": "Day 7 at 17:30 — your Saigon River sunset slot",
    "cost": "15,000 VND per person each way",
    "effort": "Sit-down boat",
    "map": "Bach Dang Waterbus pier Ho Chi Minh City",
@@ -1718,7 +2085,7 @@ self.TRIP = {
    "id": "sg-bookstreet",
    "city": "Ho Chi Minh City",
    "days": [
-    8
+    7
    ],
    "cat": "Culture",
    "name": "Book Street",
@@ -1727,7 +2094,7 @@ self.TRIP = {
    "where": "Nguyen Van Binh Street, next to the Central Post Office",
    "time": "20–30 min",
    "when": "Daytime",
-   "fits": "Day 8 at 14:30, with the Post Office",
+   "fits": "Day 7 at 15:45, next to the Post Office",
    "cost": "Free",
    "effort": "Flat, easy",
    "map": "Nguyen Van Binh Book Street Ho Chi Minh City",
@@ -1737,7 +2104,7 @@ self.TRIP = {
    "id": "sg-jade",
    "city": "Ho Chi Minh City",
    "days": [
-    8
+    7
    ],
    "cat": "Culture",
    "name": "Jade Emperor Pagoda",
@@ -1746,7 +2113,7 @@ self.TRIP = {
    "where": "73 Mai Thi Luu, Da Kao area",
    "time": "45 min",
    "when": "Open daily about 7:00–18:00",
-   "fits": "Day 8 at 16:00 (free time)",
+   "fits": "Day 7, instead of Nguyen Hue, if you prefer temples",
    "cost": "Free",
    "effort": "Flat, easy",
    "map": "Jade Emperor Pagoda 73 Mai Thi Luu",
@@ -1756,7 +2123,7 @@ self.TRIP = {
    "id": "sg-tandinh",
    "city": "Ho Chi Minh City",
    "days": [
-    8
+    7
    ],
    "cat": "Views",
    "name": "Tân Định pink church",
@@ -1765,7 +2132,7 @@ self.TRIP = {
    "where": "289 Hai Ba Trung",
    "time": "15–20 min",
    "when": "Daytime",
-   "fits": "Day 8, right after the Jade Emperor Pagoda",
+   "fits": "Day 7, with the Jade Emperor Pagoda",
    "cost": "Free",
    "effort": "Flat, easy",
    "map": "Tan Dinh Church 289 Hai Ba Trung",
@@ -1774,9 +2141,7 @@ self.TRIP = {
   {
    "id": "sg-cholon",
    "city": "Ho Chi Minh City",
-   "days": [
-    8
-   ],
+   "days": [],
    "cat": "Culture",
    "name": "Chợ Lớn: Thiên Hậu Temple",
    "local": "Chùa Bà Thiên Hậu, 710 Nguyễn Trãi",
@@ -1823,7 +2188,7 @@ self.TRIP = {
    "where": "Off Charoen Krung Road, next to Chinatown",
    "time": "1–1.5 hrs",
    "when": "Late afternoon; So Heng Tai about 10:00–18:00",
-   "fits": "Day 10 at 16:30, then walk on to Yaowarat for dinner",
+   "fits": "Day 10 at 16:30 — Ratchawongse pier, then walk to Yaowarat",
    "cost": "Free (small fee at some houses)",
    "effort": "Narrow lanes, flat",
    "map": "So Heng Tai Mansion Talat Noi Bangkok",
@@ -1953,45 +2318,51 @@ self.TRIP = {
  },
  "checklist": [
   {
-   "id": "cruise-time",
-   "item": "Sort out the Day 4 cruise return vs the 13:35 flight",
-   "detail": "Get the return time from the cruise operator before paying, or move to a later Hanoi–Da Nang flight. This is the biggest risk in the plan.",
+   "id": "mia",
+   "item": "WhatsApp Ms Mia to confirm the Ha Long pick-up — today",
+   "detail": "+84 943 701 451. Operator needs contact 2 days before (15 Dec). Confirm pick-up time at Thang Long Opera Hotel.",
    "key": true
   },
   {
-   "id": "cruise-book",
-   "item": "Book the Ha Long Bay overnight cruise",
-   "detail": "Note operator, cabin, pick-up point and time, and return time.",
+   "id": "westinpay",
+   "item": "Pay the Westin booking on MakeMyTrip before 20 Dec, 23:59",
+   "detail": "Otherwise it is cancelled automatically.",
+   "key": true
+  },
+  {
+   "id": "bana",
+   "item": "Buy Ba Na Hills entry tickets for Mon 21 Dec",
+   "detail": "The Klook booking is only the shuttle bus. Entry includes the cable car and Golden Bridge.",
+   "key": true
+  },
+  {
+   "id": "webcheckin",
+   "item": "Vietjet web check-in for 19, 22 and 24 Dec",
+   "detail": "Compulsory. Opens about 24 hours before each flight on vietjetair.com.",
+   "key": true
+  },
+  {
+   "id": "docs",
+   "item": "Put the booking PDFs in a private Drive folder",
+   "detail": "Share it only with Preeti's and Kavin's Gmail. The ‘Open voucher’ buttons find them there.",
    "key": true
   },
   {
    "id": "ninhbinh",
-   "item": "Book the Ninh Binh car or day tour (Thu 17 Dec)",
-   "detail": "Private car lets you set the 07:30 start; tours often include lunch.",
+   "item": "Confirm the Ninh Binh pick-up time (Fri 18 Dec)",
+   "detail": "VN Bike Tour +84 888 022 900, by WhatsApp or call.",
    "key": false
-  },
-  {
-   "id": "bana",
-   "item": "Book Ba Na Hills tickets — by 7 Dec",
-   "detail": "Golden Bridge is included in the standard ticket.",
-   "key": true
   },
   {
    "id": "puppet",
-   "item": "Book the water puppet show — Wed 16 Dec, 17:20",
-   "detail": "Thang Long Water Puppet Theatre, 57B Dinh Tien Hoang.",
-   "key": false
-  },
-  {
-   "id": "cuchi",
-   "item": "Decide on Cu Chi Tunnels (optional, Wed 23 Dec)",
-   "detail": "Half-day tour 08:00–13:00 with hotel pick-up, if you choose it.",
+   "item": "Water puppet show — Wed 16 Dec, 17:20 (optional)",
+   "detail": "Not booked. Thang Long Water Puppet Theatre, 57B Dinh Tien Hoang — buy at the counter.",
    "key": false
   },
   {
    "id": "evisa",
    "item": "Vietnam e-visa for all three",
-   "detail": "Apply only on evisa.gov.vn. USD 25 single entry. Allow about a week.",
+   "detail": "Done — valid 16–25 Dec, single entry. Carry printouts.",
    "key": true
   },
   {
@@ -2001,39 +2372,27 @@ self.TRIP = {
    "key": true
   },
   {
-   "id": "flighttimes",
-   "item": "Check every flight time against the tickets",
-   "detail": "The sheet's decimal times (4.1, 13.35, 12.2, 1.2) were read as clock times.",
-   "key": false
-  },
-  {
-   "id": "bkkflight",
-   "item": "Confirm the Saigon–Bangkok time (13:25 or evening?)",
-   "detail": "The sheet has both.",
-   "key": false
-  },
-  {
-   "id": "hanoihotel",
-   "item": "Ask the Hanoi hotel about the 18 Dec night and bag storage",
-   "detail": "Paid but unused while you're on the cruise.",
-   "key": false
-  },
-  {
    "id": "insurance",
    "item": "Travel insurance for all three",
-   "detail": "",
+   "detail": "HDFC ERGO Gold, 16–26 Dec. Check the 01:20 arrival on 27 Dec is covered.",
+   "key": false
+  },
+  {
+   "id": "kavinmeal",
+   "item": "Thai Airways: change Kavin's child meal (optional)",
+   "detail": "He has a child meal booked on TG 351. Change to a Hindu meal on thaiairways.com.",
    "key": false
   },
   {
    "id": "money",
    "item": "Forex: card + some USD cash",
-   "detail": "Change some to VND on arrival; THB in Bangkok.",
+   "detail": "Change some to VND on arrival; THB in Bangkok. Keep VND cash for the Marble Mountains lift and lantern boat.",
    "key": false
   },
   {
    "id": "esim",
    "item": "Phone data: eSIM or roaming pack for Vietnam + Thailand",
-   "detail": "",
+   "detail": "Drivers contact you by phone / WhatsApp on landing.",
    "key": false
   },
   {

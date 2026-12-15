@@ -21,6 +21,11 @@
     setTimeout(() => t.remove(), ms);
   }
   const mapsLink = (q) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+  /* Booking PDFs live in a private Google Drive folder shared only with the family — this opens a Drive search for the file */
+  const DOCS_FOLDER = (CFG.docsFolderUrl || "").trim();
+  const docLink = (q) => "https://drive.google.com/drive/search?q=" + encodeURIComponent(q);
+  const telHref = (t) => (t.includes("@") ? "mailto:" + t : "tel:" + t.replace(/[^+\d]/g, ""));
+  const waHref = (t) => "https://wa.me/" + t.replace(/[^\d]/g, "");
 
   /* Time in Vietnam/Thailand (both UTC+7). ?sim=2026-12-20T10:30 lets you preview a moment. */
   (function () {
@@ -79,7 +84,7 @@
   function timelineHTML(day) {
     const ni = nowIndex(day);
     const isToday = nowICT().date === day.date;
-    return `<div class="legend"><span class="p">From your plan</span><span>Suggested</span></div>
+    return `<div class="legend"><span class="p">Booked / your plan</span><span>Suggested</span></div>
     <ul class="tl">${day.schedule.map((it, i) => {
       const cls = [it.plan ? "plan" : "", isToday && i < ni ? "past" : "", isToday && i === ni ? "now" : ""].join(" ");
       const sub = it.tz === "IST" ? "India time" : it.nextDay ? "+1 day" : "";
@@ -386,6 +391,22 @@
       ${full ? `<div class="note">${esc(SHOP.vietnam)}</div>` : ""}</div>`;
   }
 
+  /* ---------------- BOOKED (vouchers) ---------------- */
+  function bookedCardHTML(b, compact) {
+    const contacts = (b.contacts || []).map((c) => `<a class="btn sm" href="${telHref(c.tel)}">${c.tel.includes("@") ? "Email" : "Call"} · ${esc(c.n)}</a>${c.wa ? `<a class="btn sm" href="${waHref(c.tel)}" target="_blank" rel="noopener">WhatsApp</a>` : ""}`).join("");
+    return `<div class="card booked"><div class="bk-kind">✓ Booked · ${esc(b.kind)}</div>
+      <div class="bk-title">${esc(b.title)}</div><div class="bk-time">${esc(b.time)}</div>
+      ${b.meet ? `<div class="bk-meet"><b>Where:</b> ${esc(b.meet)}</div>` : ""}
+      ${!compact && b.incl && b.incl.length ? `<ul class="bk-list">${b.incl.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+      ${!compact && b.note && b.note.length ? b.note.map((x) => `<div class="bk-note">${esc(x)}</div>`).join("") : ""}
+      <div class="btnrow">${b.doc ? `<a class="btn sm solid" href="${docLink(b.doc)}" target="_blank" rel="noopener">Open voucher</a>` : ""}${compact ? "" : contacts}</div></div>`;
+  }
+  function bookedHTML(d, compact) {
+    if (!d.booked || !d.booked.length) return "";
+    return `<div class="sec o1"><div class="eyebrow">${compact ? "Booked today" : "Booked for this day"}</div>${d.booked.map((b) => bookedCardHTML(b, compact)).join("")}
+      ${compact ? `<a class="btn sm" href="#day/${d.n}" style="margin-top:4px">Contacts, inclusions &amp; notes →</a>` : `<div class="note" style="font-size:12.5px">“Open voucher” opens the PDF from our private Google Drive folder — sign in with your own Gmail. Booking numbers are kept only in the PDFs, not on this website.</div>`}</div>`;
+  }
+
   /* ---------------- TODAY ---------------- */
   function viewToday() {
     const ph = phase();
@@ -418,6 +439,7 @@
           ${gemsForDay(day.n).length ? `<a class="btn sm" href="#day/${day.n}/gems">★ ${gemsForDay(day.n).length} hidden gems nearby</a>` : ""}
         </div>
       </div>
+      ${bookedHTML(day, true)}
       <div class="sec o1"><div class="eyebrow">Weather today</div>${weatherHTML(day)}</div>
       <div class="sec o3"><div class="eyebrow">Where we sleep tonight</div><div class="card"><div class="h" style="font-family:var(--serif);font-size:22px">${esc(day.sleep)}</div></div></div>
       </div></div>`;
@@ -475,6 +497,7 @@
     return heroHTML({ img: d.img, by: d.imgBy, short: true, back: "#journey", eyebrow: `Day ${pad(d.n)} · ${esc(d.label)} · ${esc(d.city)}`, title: esc(d.title), lede: esc(d.tagline) }) +
       `${flags.map((f) => `<div class="flagwrap"><div class="flag"><div class="h">${esc(f.type.replace(/^Flag:\s*/i, ""))}</div><div class="d">${esc(f.detail)}</div></div></div>`).join("")}
       <div class="split"><div class="col-main"><div class="sec o2"><div class="eyebrow">Hour by hour</div><h2>The day</h2>${timelineHTML(d)}</div></div><div class="col-side">
+      ${bookedHTML(d, false)}
       <div class="sec o1"><div class="eyebrow">Tonight</div><div class="card"><div style="font-family:var(--serif);font-size:23px">${esc(d.sleep)}</div>
         ${h ? `<div class="muted" style="font-size:13.5px;margin-top:4px">${esc(h.address)}</div><div class="btnrow">${h.local ? `<button class="btn sm" data-driver="${h.id}">Show the driver</button>` : ""}<a class="btn sm" href="${mapsLink(h.map)}" target="_blank" rel="noopener">Map</a></div>` : ""}
       </div></div>
@@ -498,10 +521,13 @@
         <div class="eyebrow">Day ${f.day} · ${esc(f.date)}${f.airline ? " · " + esc(f.airline) : ""}</div>
         <div class="route"><div class="code">${esc(f.fromCode)}</div><div class="line"></div><div class="code">${esc(f.toCode)}</div></div>
         <div class="tm"><div><b>${esc(f.dep)}</b>${esc(f.from)}${f.depTz ? `<br><small>${esc(f.depTz)}</small>` : ""}</div><div style="text-align:right"><b>${esc(f.arr)}</b>${esc(f.to)}${f.arrTz ? `<br><small>${esc(f.arrTz)}</small>` : ""}</div></div>
-        ${f.via ? `<div class="muted" style="font-size:12.5px;margin-top:10px">Booked on ${esc(f.via)}</div>` : ""}
+        ${f.seats ? `<div style="font-size:13.5px;margin-top:10px;color:#e1d8ca">Seats ${esc(f.seats)} · ${esc(f.bags)}</div>` : ""}
+        ${f.via ? `<div class="muted" style="font-size:12.5px;margin-top:6px">Booked on ${esc(f.via)}</div>` : ""}
+        ${f.doc ? `<div class="btnrow"><a class="btn sm" href="${docLink(f.doc)}" target="_blank" rel="noopener">Open ticket</a></div>` : ""}
         ${f.flag ? `<div class="flag" style="margin-bottom:0"><div class="d">${esc(f.flag)}</div></div>` : ""}
       </div>`).join("")}</div>
       <div class="note">Times are local unless marked. Vietnam and Thailand are both 1 hr 30 min ahead of India.</div>
+      <div class="btnrow"><a class="btn sm solid" href="${DOCS_FOLDER || docLink("AAA VB Personal Travel Doc")}" target="_blank" rel="noopener">All travel documents (private Drive)</a></div>
     </div>
     <div class="rule"></div>
     <div class="sec"><div class="eyebrow">Where we sleep</div><h2 style="font-size:40px">Stays</h2>
@@ -509,9 +535,10 @@
         <div class="eyebrow">${esc(h.city)} · ${esc(h.dates)}</div>
         <h3>${esc(h.name)}</h3>
         <div class="muted" style="font-size:14px">${esc(h.address)}</div>
+        ${h.room ? `<div style="font-size:13.5px;margin-top:8px;color:var(--gold2)">${esc(h.room)}</div>` : ""}
         <div style="font-size:14px;margin-top:10px;color:#e1d8ca">${esc(h.note)}</div>
         ${h.via ? `<div class="muted" style="font-size:12.5px;margin-top:8px">Booked on ${esc(h.via)}</div>` : ""}
-        <div class="btnrow">${h.local ? `<button class="btn sm solid" data-driver="${h.id}">Show the driver</button>` : ""}<a class="btn sm" href="${mapsLink(h.map)}" target="_blank" rel="noopener">Map</a>${h.phone ? `<a class="btn sm" href="tel:${h.phone.replace(/\s/g, "")}">Call</a>` : ""}</div>
+        <div class="btnrow">${h.local ? `<button class="btn sm solid" data-driver="${h.id}">Show the driver</button>` : ""}<a class="btn sm" href="${mapsLink(h.map)}" target="_blank" rel="noopener">Map</a>${h.phone ? `<a class="btn sm" href="tel:${h.phone.replace(/\s/g, "")}">Call</a>` : ""}${h.doc ? `<a class="btn sm" href="${docLink(h.doc)}" target="_blank" rel="noopener">Open voucher</a>` : ""}</div>
       </div>`).join("")}</div>
     </div>`;
   }
@@ -752,12 +779,13 @@
       <tr><td>Embassy of India, Hanoi</td><td>Emergency <a href="tel:+84913089165">+84 913 089 165</a> (also WhatsApp)<br>58-60 Tran Hung Dao Street, Hanoi</td></tr>
       <tr><td>Consulate General of India, Ho Chi Minh City</td><td>Emergency <a href="tel:+84917180776">+84 917 180 776</a><br>Office <a href="tel:+842837442400">+84 28 3744 2400</a></td></tr>
       <tr><td>Embassy of India, Bangkok</td><td>24/7 helpline <a href="tel:+66618819218">+66 61 881 9218</a><br>46 Prasarnmitr, Sukhumvit Soi 23 — close to our hotel</td></tr>
+      <tr><td>Travel insurance (HDFC ERGO, via Policybazaar)</td><td>From abroad: assistance <a href="tel:+911246656507">+91 124 665 6507</a> · claims <a href="tel:+911246166633">+91 124 616 6633</a><br>In India (toll-free): 1800-208-8787 · claims 1800-258-5881<br>Email travelclaims@hdfcergo.com · policy PDFs in our Drive folder</td></tr>
       <tr><td>Lost passport</td><td>Report at the local police station first, then go to the Embassy for an Emergency Certificate. Keep photos of passports in your phone.</td></tr></table>`,
     packing: [
-      "Passports + e-visa PDFs + printed hotel and flight bookings", "Forex card, a little USD cash, one credit card", "Light jacket / sweater for Hanoi and the cruise",
+      "Passports + e-visa PDFs + printed hotel and flight bookings", "Forex card, a little USD cash, one credit card", "Light jacket / sweater for Hanoi and the boat days",
       "Compact umbrella or rain jacket (Da Nang, Hoi An)", "Comfortable walking shoes + sandals", "Temple clothes: covers shoulders and knees",
       "Swimwear (cruise, hotel pools)", "Universal adapter + power bank", "Sunscreen, sunglasses, cap", "Basic medicines you normally carry + motion-sickness tablets for the boat",
-      "Small day bag + overnight bag for the cruise", "Insect repellent",
+      "Small day bag for the tours", "Insect repellent", "Printouts: e-visas + booking PDFs (phones can die)",
     ],
   };
   const CREDITS = [[T.hero, T.heroBy], ...DAYS.map((d) => [d.img, d.imgBy]), [T.extraImg, T.extraBy]];
@@ -789,7 +817,7 @@
       <details class="acc"><summary>Packing list</summary><div class="body">${E.packing.map((p, i) => `<label class="check ${pk[i] ? "done" : ""}"><input type="checkbox" data-pack="${i}" ${pk[i] ? "checked" : ""}><div class="h">${esc(p)}</div></label>`).join("")}</div></details>
       <details class="acc"><summary>Photo credits</summary><div class="body muted" style="font-size:12.5px">Destination photos from Wikimedia Commons under Creative Commons licences:<br>${CREDITS.map(([f, a]) => `<a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.replace(/ /g, "_"))}" target="_blank" rel="noopener">${esc(f)}</a> — ${esc(a)}`).join("<br>")}</div></details>
     </div>
-    <div class="foot"><div class="serif">Have a beautiful trip</div>Built from our itinerary sheet · last updated 24 Nov 2026</div>`;
+    <div class="foot"><div class="serif">Have a beautiful trip</div>Built from our itinerary sheet · bookings added 15 Dec 2026</div>`;
   }
   function bindEssentials() {
     bindChecklist(app);
